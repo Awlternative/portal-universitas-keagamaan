@@ -5,6 +5,7 @@ namespace App\Support;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 /**
  * Helper abstraksi unggah, hapus, dan resolusi URL media melalui Laravel Filesystem.
@@ -21,7 +22,13 @@ class MediaStorage
 
     public static function store(UploadedFile $file, string $directory): string
     {
-        return $file->store(trim($directory, '/'), self::diskName());
+        $path = $file->storePublicly(trim($directory, '/'), ['disk' => self::diskName()]);
+
+        if ($path === false) {
+            throw new RuntimeException('Gagal menyimpan file unggahan ke penyimpanan media.');
+        }
+
+        return $path;
     }
 
     public static function replace(UploadedFile $file, string $directory, ?string $oldPath): string
@@ -59,7 +66,15 @@ class MediaStorage
             return asset($path);
         }
 
-        return Storage::disk(self::diskName())->url($path);
+        $diskName = self::diskName();
+
+        // Disk lokal ("public") diakses lewat symlink public/storage. Gunakan asset()
+        // agar host/port mengikuti request aktif (mis. http://127.0.0.1:8000 saat lokal).
+        if (config("filesystems.disks.{$diskName}.driver") === 'local') {
+            return asset('storage/'.ltrim($path, '/'));
+        }
+
+        return Storage::disk($diskName)->url($path);
     }
 
     private static function isExternalOrBundled(string $path): bool

@@ -89,6 +89,15 @@
 
             {{-- Aksi Kanan --}}
             <div class="flex shrink-0 items-center gap-2">
+                @auth
+                <a
+                    href="{{ url('/admin') }}"
+                    class="hidden items-center justify-center gap-2 rounded bg-primary px-gutter-md py-2 font-label text-label-lg text-on-primary transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary xl:inline-flex"
+                >
+                    <x-icon name="user" class="h-4 w-4" />
+                    <span>Panel Admin</span>
+                </a>
+                @else
                 <a
                     href="{{ $loginUrl }}"
                     class="hidden items-center justify-center gap-2 rounded bg-primary px-gutter-md py-2 font-label text-label-lg text-on-primary transition-colors hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary xl:inline-flex"
@@ -96,6 +105,7 @@
                     <x-icon name="login" class="h-4 w-4" />
                     <span>Login Admin</span>
                 </a>
+                @endauth
 
                 <button
                     type="button"

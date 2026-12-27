@@ -93,3 +93,42 @@ Membangun seluruh backend Portal Universitas Muslim Nusantara sesuai `AGENTS.md`
 - `php artisan migrate:fresh --seed` — `[berhasil / catatan]`
 - `php artisan test` — `[jumlah test passed, contoh: 5 passed]`
 - Bukti tangkapan layar Langkah 9: `docs/screenshots/09-php-artisan-test.png`
+
+---
+
+## 28 Desember 2026 — Langkah 10: Perbaikan Fitur Upload Gambar (Disk `public` Lokal & Siap Supabase Storage)
+
+### Tujuan / Ringkasan Prompt
+Memastikan fitur unggah gambar poster `religious_events`, thumbnail `news`, serta foto `study_programs` dan `facilities` berfungsi penuh di lokal (disk `public`) dan siap dipindahkan ke Supabase Storage pada Langkah 11, meliputi:
+- Pemeriksaan seluruh form create/edit admin: atribut `enctype="multipart/form-data"` serta kesesuaian nama input file (`poster`, `thumbnail`, `image`) dengan aturan validasi controller.
+- Penyimpanan file melalui abstraksi `MediaStorage` berbasis `config('filesystems.uploads_disk', 'public')`, termasuk penghapusan file lama saat gambar diganti atau data dihapus.
+- Resolusi URL gambar yang benar pada view publik dan admin untuk file hasil unggahan baru (tidak jatuh ke path hardcoded `public/images/`).
+- Verifikasi symlink `php artisan storage:link`.
+- Uji unggah 1 poster melalui `/admin/kajian` pada server lokal, lalu memastikan `php artisan test` tetap PASS.
+
+### Daftar File Utama yang Diubah / Ditambahkan
+- `app/Support/MediaStorage.php` — penyimpanan memakai `storePublicly()` dengan opsi `disk` dari `uploads_disk`; `url()` untuk disk lokal (`driver = local`) memakai `asset('storage/...')` agar host/port mengikuti request aktif, sedangkan disk non-lokal (Supabase/S3) tetap memakai `Storage::disk(...)->url()`.
+- `tests/Concerns/CreatesFakeImages.php` (baru) — trait fixture `fakePngUpload()` berbasis byte PNG valid via `UploadedFile::fake()->createWithContent()` agar pengujian unggah tidak bergantung pada ekstensi GD.
+- `tests/Feature/AdminCrudReligiousEventTest.php` — memakai trait fixture `CreatesFakeImages` tanpa GD; menambah assertion URL poster hasil unggahan pada halaman publik.
+- `tests/Feature/MediaUploadTest.php` (baru) — pengujian unggah, ganti (file lama terhapus), hapus, dan tampilan URL gambar pada halaman admin & publik untuk `news`, `study_programs`, serta `facilities`, termasuk pemeriksaan `enctype` dan nama input.
+- `.env.example` — menambahkan `FILESYSTEM_UPLOADS_DISK=public` serta nama variabel kosong `SUPABASE_S3_*` dan `SUPABASE_STORAGE_PUBLIC_URL` untuk persiapan Langkah 11 tanpa kredensial.
+- `tests/Feature/ExampleTest.php` — perapian format sesuai Pint.
+
+Catatan pemeriksaan (tanpa perubahan kode karena sudah sesuai): 8 form create/edit admin (`events`, `news`, `programs`, `facilities`) sudah memakai `enctype="multipart/form-data"` dan nama input yang cocok dengan validasi; keempat admin controller sudah memakai `MediaStorage` untuk `store`, `replace`, dan `delete`.
+
+### Error / Masalah yang Muncul dan Cara Perbaikannya
+- **`php artisan test` gagal dengan `LogicException: GD extension is not installed`** pada `AdminCrudReligiousEventTest` karena `UploadedFile::fake()->image()` membutuhkan ekstensi GD yang tidak terpasang di PHP lokal → diganti dengan `UploadedFile::fake()->createWithContent()` memakai byte PNG 1×1 valid sehingga pengujian unggah gambar tidak bergantung pada GD.
+- **URL gambar lokal berpotensi salah host/port** karena `Storage::disk('public')->url()` memakai `APP_URL` statis (`http://localhost`), sementara server lokal berjalan di `http://127.0.0.1:8000`/port lain → `MediaStorage::url()` untuk disk lokal diubah memakai `asset('storage/'.ltrim($path, '/'))` sehingga mengikuti host/port request; disk Supabase tetap memakai URL dari konfigurasi disk S3.
+- **`vendor/bin/pint --test` melaporkan format** pada `MediaStorage.php` dan `ExampleTest.php` → dijalankan `vendor/bin/pint`.
+- **`php artisan storage:link` melaporkan tautan sudah ada** → diverifikasi junction `public/storage` mengarah ke `storage/app/public` dan gambar unggahan dapat diakses lewat `/storage/...`.
+
+### Hasil Verifikasi
+- `php artisan storage:link` — tautan `public/storage` → `storage/app/public` tersedia (sudah dibuat sebelumnya, valid).
+- `php artisan test` — **16 passed (171 assertions)**, termasuk `AdminCrudReligiousEventTest` dan 3 test baru `MediaUploadTest`.
+- `vendor/bin/pint --test` — PASS.
+- Uji unggah nyata via `php artisan serve --host=127.0.0.1 --port=8123`:
+  - Login admin lalu `POST` multipart ke `/admin/kajian` → redirect `302` ke `/admin/kajian`.
+  - Event id `14` (`kajian-uji-poster-upload-2026`) tersimpan dengan `poster_path = events/ceZBg3iYbuu7syOrg7rLq3IOVwq9ua9FdEG8zSNu.png` di `storage/app/public/events/` (68 byte, PNG valid).
+  - URL poster di halaman publik detail `http://127.0.0.1:8123/kajian/kajian-uji-poster-upload-2026` adalah `http://127.0.0.1:8123/storage/events/ceZBg3iYbuu7syOrg7rLq3IOVwq9ua9FdEG8zSNu.png` dan mengembalikan **HTTP 200 `image/png`**.
+  - Gambar juga tampil di halaman admin `/admin/kajian` dan event tampil di daftar publik `/kajian`.
+- Siap Langkah 11: ubah `FILESYSTEM_UPLOADS_DISK=supabase` dan isi variabel `SUPABASE_S3_*` + `SUPABASE_STORAGE_PUBLIC_URL` di environment produksi; tidak perlu mengubah controller/view.

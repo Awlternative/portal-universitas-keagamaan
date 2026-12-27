@@ -5,13 +5,13 @@ namespace Tests\Feature;
 use App\Models\ReligiousEvent;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Tests\Concerns\CreatesFakeImages;
 use Tests\TestCase;
 
 class AdminCrudReligiousEventTest extends TestCase
 {
-    use RefreshDatabase;
+    use CreatesFakeImages, RefreshDatabase;
 
     public function test_admin_can_create_update_and_delete_religious_event_with_poster(): void
     {
@@ -19,7 +19,7 @@ class AdminCrudReligiousEventTest extends TestCase
         config(['filesystems.uploads_disk' => 'public']);
 
         $admin = User::factory()->admin()->create();
-        $poster1 = UploadedFile::fake()->image('poster-awal.jpg', 800, 500);
+        $poster1 = $this->fakePngUpload('poster-awal.png');
 
         $createResponse = $this->actingAs($admin)->post('/admin/kajian', [
             'title' => 'Kajian Akhlak Mahasiswa Baru',
@@ -40,9 +40,15 @@ class AdminCrudReligiousEventTest extends TestCase
         $oldPosterPath = $event->poster_path;
 
         $this->assertNotNull($oldPosterPath);
+        $this->assertStringStartsWith('events/', $oldPosterPath);
         Storage::disk('public')->assertExists($oldPosterPath);
 
-        $poster2 = UploadedFile::fake()->image('poster-baru.webp', 800, 500);
+        $this->get('/kajian/'.$event->slug)
+            ->assertOk()
+            ->assertSee('storage/'.$oldPosterPath)
+            ->assertDontSee('images/poster-kajian.svg');
+
+        $poster2 = $this->fakePngUpload('poster-baru.png');
 
         $this->actingAs($admin)->put('/admin/kajian/'.$event->id, [
             'title' => 'Kajian Akhlak Mahasiswa Revisi',
