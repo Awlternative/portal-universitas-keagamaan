@@ -6,6 +6,185 @@
 @source '../**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    /* Tipografi — Google Fonts: Crimson Pro, PT Sans, Spline Sans Mono */
+    --font-display: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+    --font-body: 'PT Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-label: 'PT Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'PT Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'Spline Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Warna identitas & permukaan — DESIGN.md §2.1 */
+    --color-primary: #0F4C3A;
+    --color-on-primary: #FFFFFF;
+    --color-primary-container: #C2FDE4;
+    --color-on-primary-container: #002117;
+    --color-accent: #C5A059;
+    --color-on-accent: #261900;
+    --color-secondary: #775A19;
+    --color-on-secondary: #FFFFFF;
+    --color-secondary-container: #FFEFD7;
+    --color-on-secondary-container: #412D00;
+
+    --color-surface: #FAF9F6;
+    --color-surface-container-lowest: #FFFFFF;
+    --color-surface-container-low: #EAF3ED;
+    --color-surface-container: #DCE5DE;
+    --color-on-surface: #1F2937;
+    --color-on-surface-variant: #3D4756;
+    --color-outline: #57605C;
+    --color-outline-variant: #BFC9C3;
+
+    /* Alias nama warna bahasa Indonesia */
+    --color-hijau-zamrud: #0F4C3A;
+    --color-emas-lembut: #C5A059;
+    --color-putih-gading: #FAF9F6;
+    --color-abu-gelap: #1F2937;
+
+    /* Warna badge status — Standar Revisi 2 (DESIGN.md §2.2) */
+    --color-status-scheduled-bg: #C2FDE4;
+    --color-status-scheduled-text: #003829;
+    --color-status-completed-bg: #D9E3F6;
+    --color-status-completed-text: #27313F;
+    --color-status-cancelled-bg: #FFDAD6;
+    --color-status-cancelled-text: #690005;
+    --color-error: #BA1A1A;
+    --color-on-error: #FFFFFF;
+
+    /* Skala tipografi — DESIGN.md §3 */
+    --text-display-lg: 2.75rem;
+    --text-display-lg--line-height: 3.125rem;
+    --text-display-lg--font-weight: 700;
+    --text-display-lg--letter-spacing: -0.03125rem;
+
+    --text-display-md: 2.25rem;
+    --text-display-md--line-height: 2.625rem;
+    --text-display-md--font-weight: 600;
+    --text-display-md--letter-spacing: -0.015625rem;
+
+    --text-headline-lg: 1.75rem;
+    --text-headline-lg--line-height: 2.125rem;
+    --text-headline-lg--font-weight: 600;
+    --text-headline-lg--letter-spacing: 0rem;
+
+    --text-headline-md: 1.5rem;
+    --text-headline-md--line-height: 1.875rem;
+    --text-headline-md--font-weight: 600;
+    --text-headline-md--letter-spacing: 0rem;
+
+    --text-headline-sm: 1.25rem;
+    --text-headline-sm--line-height: 1.625rem;
+    --text-headline-sm--font-weight: 600;
+    --text-headline-sm--letter-spacing: 0rem;
+
+    --text-title-lg: 1.125rem;
+    --text-title-lg--line-height: 1.5rem;
+    --text-title-lg--font-weight: 700;
+
+    --text-title-md: 1rem;
+    --text-title-md--line-height: 1.375rem;
+    --text-title-md--font-weight: 700;
+
+    --text-body-lg: 1rem;
+    --text-body-lg--line-height: 1.625rem;
+    --text-body-lg--font-weight: 400;
+
+    --text-body-md: 0.875rem;
+    --text-body-md--line-height: 1.375rem;
+    --text-body-md--font-weight: 400;
+
+    --text-label-lg: 0.875rem;
+    --text-label-lg--line-height: 1.25rem;
+    --text-label-lg--font-weight: 700;
+    --text-label-lg--letter-spacing: 0.00625rem;
+
+    --text-label-md: 0.75rem;
+    --text-label-md--line-height: 1rem;
+    --text-label-md--font-weight: 700;
+    --text-label-md--letter-spacing: 0.015625rem;
+
+    --text-label-sm: 0.75rem;
+    --text-label-sm--line-height: 0.875rem;
+    --text-label-sm--font-weight: 700;
+    --text-label-sm--letter-spacing: 0.015625rem;
+
+    --text-mono-sm: 0.75rem;
+    --text-mono-sm--line-height: 1.125rem;
+    --text-mono-sm--font-weight: 500;
+    --text-mono-sm--letter-spacing: 0rem;
+
+    /* Spasi — DESIGN.md §4.2 */
+    --spacing-gutter-xs: 4px;
+    --spacing-gutter-sm: 8px;
+    --spacing-gutter-md: 16px;
+    --spacing-gutter-lg: 24px;
+    --spacing-gutter-xl: 32px;
+    --spacing-page-margin: 24px;
+    --spacing-section: 56px;
+
+    /* Radius — DESIGN.md §4.4 (DEFAULT = 8px) */
+    --radius: 8px;
+    --radius-sm: 4px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    /* Gerak — DESIGN.md §4.5 */
+    --default-transition-duration: 120ms;
+    --default-transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+    --ease-state-change: cubic-bezier(0, 0, 0.2, 1);
+    --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        background-color: var(--color-surface);
+        color: var(--color-on-surface);
+        font-family: var(--font-body);
+        font-size: 0.875rem;
+        line-height: 1.375rem;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+        background-color: var(--color-primary);
+        color: var(--color-on-primary);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    /* Wadah konten: max 1200px, margin 16px (mobile) / 24px (desktop) */
+    .page-container {
+        width: 100%;
+        max-width: 1200px;
+        margin-inline: auto;
+        padding-inline: 16px;
+    }
+
+    @media (min-width: 768px) {
+        .page-container {
+            padding-inline: 24px;
+        }
+    }
+}
+
+@layer utilities {
+    /* Pola geometris halus bernuansa arsitektur Islam (dekoratif, bukan konten) */
+    .pattern-arches {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%230F4C3A' stroke-opacity='0.09' stroke-width='1.25'%3E%3Cpath d='M0 72V40a24 24 0 0 1 48 0v32M48 72V40a24 24 0 0 1 48 0v32M-24 96V64a24 24 0 0 1 48 0v32M72 96V64a24 24 0 0 1 48 0v32'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: 96px 96px;
+    }
+
+    .pattern-gold {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23C5A059' stroke-opacity='0.22' stroke-width='1'%3E%3Cpath d='M36 4l8.5 23.5L68 36l-23.5 8.5L36 68l-8.5-23.5L4 36l23.5-8.5z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: 72px 72px;
+    }
 }

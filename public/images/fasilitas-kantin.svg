@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Kantin Halal dan Ruang Makan Universitas Muslim Nusantara">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAF9F6"/>
+      <stop offset="1" stop-color="#EAF3ED"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9D3A2"/>
+      <stop offset="1" stop-color="#C5A059"/>
+    </linearGradient>
+    <pattern id="pattern" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M0 72V44a22 22 0 0 1 44 0v28M44 72V44a22 22 0 0 1 44 0v28" fill="none" stroke="#0F4C3A" stroke-opacity=".07" stroke-width="1.4"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#pattern)"/>
+  <rect y="392" width="800" height="108" fill="#DCE5DE"/>
+  <path d="M0 392H800" stroke="#BFC9C3" stroke-width="2"/>
+  <g stroke="#BFC9C3" stroke-width="1.5" opacity=".7">
+    <path d="M120 416H680M80 446H720M40 478H760"/>
+  </g>
+  <rect x="120" y="196" width="560" height="198" rx="8" fill="#FAF9F6" stroke="#BFC9C3" stroke-width="2"/>
+  <rect x="120" y="300" width="560" height="94" fill="#0F4C3A"/>
+  <rect x="112" y="290" width="576" height="14" rx="5" fill="#C5A059"/>
+  <path d="M150 362H650" stroke="#C5A059" stroke-width="2" opacity=".45"/>
+  <rect x="270" y="122" width="260" height="54" rx="10" fill="#0F4C3A"/>
+  <text x="400" y="157" text-anchor="middle" fill="#E9D3A2" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="2.5">KANTIN HALAL</text>
+  <g>
+    <path d="M106 186H180V226Q143 246 106 226Z" fill="#C5A059"/><path d="M180 186H254V226Q217 246 180 226Z" fill="#0F4C3A"/><path d="M254 186H328V226Q291 246 254 226Z" fill="#C5A059"/><path d="M328 186H402V226Q365 246 328 226Z" fill="#0F4C3A"/><path d="M402 186H476V226Q439 246 402 226Z" fill="#C5A059"/><path d="M476 186H550V226Q513 246 476 226Z" fill="#0F4C3A"/><path d="M550 186H624V226Q587 246 550 226Z" fill="#C5A059"/><path d="M624 186H698V226Q661 246 624 226Z" fill="#0F4C3A"/>
+  </g>
+  <rect x="100" y="176" width="600" height="14" rx="5" fill="#775A19"/>
+  <g>
+    <path d="M180 290C180 264 204 246 230 246C256 246 280 264 280 290Z" fill="#FFEFD7"/>
+    <rect x="186" y="290" width="88" height="8" rx="4" fill="#C5A059"/>
+    <path d="M212 232C206 222 218 216 212 204M240 230C234 220 246 214 240 202" fill="none" stroke="#BFC9C3" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g>
+    <path d="M350 290C350 268 372 250 400 250C428 250 450 268 450 290Z" fill="#E9D3A2"/>
+    <rect x="356" y="290" width="88" height="8" rx="4" fill="#775A19"/>
+    <path d="M384 236C378 226 390 220 384 208M412 234C406 224 418 218 412 206" fill="none" stroke="#BFC9C3" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g fill="#FAF9F6">
+    <rect x="520" y="250" width="30" height="40" rx="5"/><rect x="562" y="262" width="26" height="28" rx="5"/>
+    <path d="M530 250L540 228M572 262L578 240" stroke="#C5A059" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g stroke="#775A19" stroke-width="3" stroke-linecap="round">
+    <path d="M240 240V254M400 244V258M560 236V250"/>
+  </g>
+  <g fill="url(#gold)">
+    <path d="M228 254H252L246 270H234Z"/><path d="M388 258H412L406 274H394Z"/><path d="M548 250H572L566 266H554Z"/>
+  </g>
+  <g>
+    <ellipse cx="182" cy="436" rx="86" ry="22" fill="#FAF9F6" stroke="#BFC9C3" stroke-width="2"/>
+    <rect x="174" y="458" width="16" height="34" fill="#775A19"/>
+    <ellipse cx="182" cy="494" rx="44" ry="10" fill="#775A19"/>
+    <circle cx="158" cy="432" r="12" fill="#E9D3A2"/><rect x="196" y="420" width="18" height="22" rx="4" fill="#0F4C3A"/>
+    <ellipse cx="92" cy="456" rx="24" ry="10" fill="#C5A059"/><rect x="88" y="462" width="8" height="28" fill="#775A19"/>
+    <ellipse cx="272" cy="456" rx="24" ry="10" fill="#C5A059"/><rect x="268" y="462" width="8" height="28" fill="#775A19"/>
+  </g>
+  <g>
+    <ellipse cx="626" cy="442" rx="82" ry="22" fill="#FAF9F6" stroke="#BFC9C3" stroke-width="2"/>
+    <rect x="618" y="464" width="16" height="30" fill="#775A19"/>
+    <ellipse cx="626" cy="496" rx="42" ry="10" fill="#775A19"/>
+    <circle cx="608" cy="438" r="12" fill="#FFEFD7"/><rect x="640" y="426" width="18" height="22" rx="4" fill="#0F4C3A"/>
+    <ellipse cx="716" cy="462" rx="22" ry="10" fill="#C5A059"/><rect x="712" y="468" width="8" height="24" fill="#775A19"/>
+  </g>
+  <g>
+    <rect x="48" y="424" width="30" height="40" rx="4" fill="#C5A059"/>
+    <path d="M63 424C34 412 32 384 63 388C94 384 92 412 63 424Z" fill="#0F4C3A"/>
+    <path d="M63 420C46 412 45 394 63 397C81 394 80 412 63 420Z" fill="#115642"/>
+  </g>
+</svg>

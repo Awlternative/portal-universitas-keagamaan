@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ilustrasi Program Studi Sistem Informasi Universitas Muslim Nusantara">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F4C3A"/>
+      <stop offset="1" stop-color="#082C21"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9D3A2"/>
+      <stop offset="1" stop-color="#C5A059"/>
+    </linearGradient>
+    <pattern id="pattern" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M28 6l5 16.5L49.5 28 33 33l-5 16.5L23 33 6.5 28 23 22.5z" fill="none" stroke="#C5A059" stroke-opacity=".15" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#pattern)"/>
+
+  <!-- Halo & bingkai motif -->
+  <circle cx="604" cy="250" r="192" fill="#C5A059" opacity=".09"/>
+  <circle cx="604" cy="250" r="156" fill="#0B3A2C" stroke="#C5A059" stroke-width="2"/>
+  <circle cx="604" cy="250" r="138" fill="none" stroke="#C5A059" stroke-opacity=".35" stroke-width="1.2"/>
+
+  <!-- Motif program studi -->
+  <g transform="translate(604 250)">
+    <ellipse cx="-62" cy="-74" rx="56" ry="22" fill="#E9D3A2"/>
+    <path d="M-118 -74 V34 C-118 46 -93 56 -62 56 C-31 56 -6 46 -6 34 V-74" fill="#C5A059"/>
+    <path d="M-118 -74 C-118 -62 -93 -52 -62 -52 C-31 -52 -6 -62 -6 -74" fill="#FAF9F6" opacity=".85"/>
+    <path d="M-118 -30 C-118 -18 -93 -8 -62 -8 C-31 -8 -6 -18 -6 -30" fill="none" stroke="#0B3A2C" stroke-width="4" opacity=".35"/>
+    <path d="M-6 -12 H10 V-74 H24 M10 0 H24 M10 12 V76 H24" fill="none" stroke="#C5A059" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#FAF9F6">
+      <rect x="24" y="-100" width="86" height="52" rx="12"/><rect x="24" y="-26" width="86" height="52" rx="12"/><rect x="24" y="50" width="86" height="52" rx="12"/>
+    </g>
+    <g fill="#0F4C3A" opacity=".75">
+      <rect x="40" y="-86" width="40" height="8" rx="4"/><rect x="40" y="-70" width="56" height="6" rx="3"/>
+      <rect x="40" y="-12" width="40" height="8" rx="4"/><rect x="40" y="4" width="56" height="6" rx="3"/>
+      <rect x="40" y="64" width="40" height="8" rx="4"/><rect x="40" y="80" width="56" height="6" rx="3"/>
+    </g>
+  </g>
+
+  <!-- Identitas kampus -->
+  <rect x="52" y="74" width="28" height="3" rx="1.5" fill="#C5A059"/>
+  <text x="90" y="80" fill="#C5A059" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" letter-spacing="3">PROGRAM STUDI · UMN</text>
+
+  <!-- Judul -->
+  <g font-family="Georgia, 'Times New Roman', serif">
+    <text x="52" y="158" fill="#FAF9F6" font-size="53" font-weight="700">SISTEM</text>
+    <text x="52" y="219" fill="#FAF9F6" font-size="53" font-weight="700">INFORMASI</text>
+  </g>
+  <rect x="52" y="245" width="84" height="4" rx="2" fill="#C5A059"/>
+  <text x="52" y="279" fill="#EAF3ED" opacity=".85" font-family="Arial, Helvetica, sans-serif" font-size="16">Fakultas Sains dan Teknologi</text>
+
+  <!-- Badge jenjang & akreditasi -->
+  <rect x="52" y="408" width="263" height="34" rx="17" fill="#C5A059"/>
+  <text x="183.5" y="430" text-anchor="middle" fill="#0B2A20" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" letter-spacing=".6">S1 · AKREDITASI BAIK SEKALI</text>
+
+  <text x="52" y="476" fill="#EAF3ED" opacity=".55" font-family="Arial, Helvetica, sans-serif" font-size="11" letter-spacing="1.4">UNIVERSITAS MUSLIM NUSANTARA · BANJARMASIN</text>
+</svg>

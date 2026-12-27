@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Perpustakaan Pusat Terintegrasi Universitas Muslim Nusantara">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAF9F6"/>
+      <stop offset="1" stop-color="#EAF3ED"/>
+    </linearGradient>
+    <linearGradient id="arch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#115642"/>
+      <stop offset="1" stop-color="#0C4031"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+
+  <!-- Jendela lengkung -->
+  <path d="M470 380V196c0-72 42-122 104-122s104 50 104 122v184z" fill="url(#arch)"/>
+  <path d="M488 366V198c0-60 34-104 86-104s86 44 86 104v168z" fill="#0A3327" stroke="#C5A059" stroke-width="2" opacity=".85"/>
+  <path d="M574 94v272M488 250h172" stroke="#C5A059" stroke-opacity=".35" stroke-width="2"/>
+  <circle cx="620" cy="150" r="26" fill="#EAF3ED" opacity=".12"/>
+  <path d="M618 122a20 20 0 1 0 14 34 17 17 0 1 1-14-34z" fill="#C5A059" opacity=".8"/>
+
+  <!-- Rak buku kiri -->
+  <g>
+    <rect x="44" y="116" width="286" height="270" rx="6" fill="#0F4C3A"/>
+    <rect x="56" y="130" width="262" height="56" fill="#0A3528"/>
+    <rect x="56" y="198" width="262" height="56" fill="#0A3528"/>
+    <rect x="56" y="266" width="262" height="56" fill="#0A3528"/>
+    <rect x="56" y="334" width="262" height="40" fill="#0A3528"/>
+
+    <g>
+      <rect x="64" y="140" width="16" height="46" fill="#C5A059"/>
+      <rect x="84" y="148" width="13" height="38" fill="#EAF3ED"/>
+      <rect x="101" y="136" width="19" height="50" fill="#D9E3F6"/>
+      <rect x="124" y="146" width="14" height="40" fill="#FFEFD7"/>
+      <rect x="142" y="140" width="18" height="46" fill="#775A19"/>
+      <rect x="164" y="150" width="12" height="36" fill="#C5A059"/>
+      <rect x="180" y="138" width="20" height="48" fill="#EAF3ED"/>
+      <rect x="204" y="144" width="15" height="42" fill="#0F4C3A" opacity=".5"/>
+      <rect x="224" y="138" width="18" height="48" fill="#FFEFD7"/>
+      <rect x="246" y="148" width="14" height="38" fill="#C5A059"/>
+      <rect x="264" y="140" width="20" height="46" fill="#D9E3F6"/>
+      <rect x="288" y="146" width="16" height="40" fill="#EAF3ED"/>
+    </g>
+    <g>
+      <rect x="66" y="210" width="20" height="44" fill="#EAF3ED"/>
+      <rect x="90" y="218" width="14" height="36" fill="#C5A059"/>
+      <rect x="108" y="206" width="18" height="48" fill="#D9E3F6"/>
+      <rect x="130" y="214" width="15" height="40" fill="#FFEFD7"/>
+      <rect x="150" y="206" width="22" height="48" fill="#C5A059" opacity=".8"/>
+      <rect x="176" y="220" width="14" height="34" fill="#EAF3ED"/>
+      <rect x="194" y="208" width="18" height="46" fill="#775A19"/>
+      <rect x="216" y="214" width="16" height="40" fill="#D9E3F6"/>
+      <rect x="236" y="206" width="20" height="48" fill="#EAF3ED"/>
+      <rect x="260" y="218" width="14" height="36" fill="#C5A059"/>
+      <rect x="278" y="210" width="18" height="44" fill="#FFEFD7"/>
+      <rect x="300" y="216" width="12" height="38" fill="#EAF3ED"/>
+    </g>
+    <g>
+      <rect x="64" y="276" width="18" height="46" fill="#C5A059"/>
+      <rect x="86" y="284" width="14" height="38" fill="#EAF3ED"/>
+      <rect x="104" y="272" width="20" height="50" fill="#D9E3F6"/>
+      <rect x="128" y="282" width="14" height="40" fill="#775A19"/>
+      <rect x="146" y="276" width="18" height="46" fill="#FFEFD7"/>
+      <rect x="168" y="286" width="14" height="36" fill="#EAF3ED"/>
+      <rect x="186" y="274" width="18" height="48" fill="#C5A059"/>
+      <rect x="208" y="282" width="15" height="40" fill="#D9E3F6"/>
+      <rect x="228" y="276" width="20" height="46" fill="#EAF3ED"/>
+      <rect x="252" y="286" width="14" height="36" fill="#C5A059"/>
+      <rect x="270" y="274" width="18" height="48" fill="#FFEFD7"/>
+      <rect x="292" y="282" width="18" height="40" fill="#D9E3F6"/>
+    </g>
+    <g>
+      <rect x="68" y="346" width="22" height="22" fill="#C5A059" opacity=".7"/>
+      <rect x="96" y="350" width="16" height="18" fill="#EAF3ED" opacity=".7"/>
+      <rect x="118" y="342" width="26" height="26" fill="#D9E3F6" opacity=".7"/>
+      <rect x="150" y="348" width="18" height="20" fill="#FFEFD7" opacity=".7"/>
+      <rect x="174" y="344" width="24" height="24" fill="#C5A059" opacity=".7"/>
+      <rect x="204" y="350" width="16" height="18" fill="#EAF3ED" opacity=".7"/>
+      <rect x="226" y="342" width="24" height="26" fill="#D9E3F6" opacity=".7"/>
+      <rect x="256" y="348" width="18" height="20" fill="#C5A059" opacity=".7"/>
+      <rect x="280" y="344" width="22" height="24" fill="#EAF3ED" opacity=".7"/>
+    </g>
+  </g>
+
+  <!-- Meja baca & buku terbuka -->
+  <g>
+    <rect x="350" y="400" width="410" height="18" rx="4" fill="#775A19"/>
+    <rect x="370" y="418" width="16" height="54" fill="#5C4512"/>
+    <rect x="724" y="418" width="16" height="54" fill="#5C4512"/>
+    <path d="M532 400c22-14 46-14 70-2 24-12 48-12 70 2v-20c-22-12-46-12-70 0-24-12-48-12-70 0z" fill="#FAF9F6"/>
+    <path d="M602 398v-20" stroke="#0F4C3A" stroke-width="3"/>
+    <path d="M640 320v48M632 320h16" stroke="#0F4C3A" stroke-width="4" stroke-linecap="round"/>
+    <path d="M616 344c0-14 10-24 24-24s24 10 24 24z" fill="#C5A059"/>
+  </g>
+</svg>

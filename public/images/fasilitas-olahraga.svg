@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Lapangan Olahraga dan Pusat Kegiatan Mahasiswa Universitas Muslim Nusantara">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#115642"/>
+      <stop offset="1" stop-color="#082C21"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9D3A2"/>
+      <stop offset="1" stop-color="#C5A059"/>
+    </linearGradient>
+    <pattern id="pattern" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M28 6l5 16.5L49.5 28 33 33l-5 16.5L23 33 6.5 28 23 22.5z" fill="none" stroke="#C5A059" stroke-opacity=".16" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#pattern)"/>
+  <g opacity=".08" fill="#E9D3A2">
+    <circle cx="140" cy="60" r="120"/><circle cx="660" cy="60" r="120"/>
+  </g>
+  <polygon points="118,170 682,170 762,438 38,438" fill="#0F4C3A" stroke="#C5A059" stroke-width="4"/>
+  <polygon points="148,190 652,190 720,420 80,420" fill="none" stroke="#C5A059" stroke-width="2" opacity=".55"/>
+  <line x1="400" y1="170" x2="400" y2="438" stroke="#C5A059" stroke-width="3" opacity=".8"/>
+  <ellipse cx="400" cy="304" rx="92" ry="46" fill="none" stroke="#C5A059" stroke-width="3" opacity=".85"/>
+  <ellipse cx="400" cy="304" rx="52" ry="26" fill="none" stroke="#C5A059" stroke-width="2.5" opacity=".7"/>
+  <path d="M80 420H250V380H80M720 420H550V380H720" fill="none" stroke="#C5A059" stroke-width="2.5" opacity=".55"/>
+  <g>
+    <rect x="360" y="56" width="80" height="56" rx="6" fill="#FAF9F6" stroke="#C5A059" stroke-width="2"/>
+    <rect x="384" y="84" width="32" height="20" fill="none" stroke="#C5A059" stroke-width="3"/>
+    <ellipse cx="400" cy="116" rx="28" ry="8" fill="none" stroke="#C5A059" stroke-width="5"/>
+    <path d="M400 124V170M376 124L400 132L424 124" fill="none" stroke="#FAF9F6" stroke-width="3" opacity=".6"/>
+  </g>
+  <g>
+    <ellipse cx="552" cy="368" rx="44" ry="12" fill="#082C21" opacity=".55"/>
+    <circle cx="552" cy="332" r="36" fill="url(#gold)"/>
+    <g fill="none" stroke="#775A19" stroke-width="3" opacity=".8">
+      <path d="M516 332H588"/><path d="M552 296V368"/>
+      <path d="M524 312C540 328 564 328 580 312"/><path d="M524 352C540 336 564 336 580 352"/>
+    </g>
+  </g>
+  <g>
+    <circle cx="238" cy="252" r="20" fill="url(#gold)"/>
+    <g fill="none" stroke="#775A19" stroke-width="2" opacity=".8">
+      <path d="M218 252H258"/><path d="M238 232V272"/><path d="M226 240C234 248 242 248 250 240"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#C5A059" stroke-width="4" stroke-linecap="round" opacity=".7">
+    <path d="M70 450H210"/><path d="M590 462H730"/>
+  </g>
+</svg>

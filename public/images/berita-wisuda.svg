@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ilustrasi berita Wisuda Periode I Tahun Akademik 2026/2027">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#115642"/>
+      <stop offset="1" stop-color="#082C21"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9D3A2"/>
+      <stop offset="1" stop-color="#C5A059"/>
+    </linearGradient>
+    <pattern id="pattern" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M28 6l5 16.5L49.5 28 33 33l-5 16.5L23 33 6.5 28 23 22.5z" fill="none" stroke="#C5A059" stroke-opacity=".16" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#pattern)"/>
+  <circle cx="590" cy="258" r="204" fill="#C5A059" opacity=".08"/>
+
+  <!-- Bingkai lengkung mihrab -->
+  <path d="M452 432V238c0-88 54-148 138-148s138 60 138 148v194z" fill="#0C4031" stroke="#C5A059" stroke-width="2.5"/>
+  <path d="M472 414V240c0-74 46-128 118-128s118 54 118 128v174z" fill="none" stroke="#C5A059" stroke-opacity=".5" stroke-width="1.2"/>
+
+  <!-- Motif ilustrasi -->
+  <g transform="translate(590 268)">
+    <path d="M0 -86 L132 -34 L0 18 L-132 -34 Z" fill="#FAF9F6"/>
+    <path d="M-78 -8 V58 C-78 86 -36 104 0 104 C36 104 78 86 78 58 V-8 L0 22 Z" fill="url(#gold)"/>
+    <path d="M110 -22 V54" stroke="#C5A059" stroke-width="6" stroke-linecap="round"/>
+    <path d="M110 54 l-14 34 h28 z" fill="#E9D3A2"/>
+    <circle cx="0" cy="58" r="20" fill="#0B3A2C"/>
+    <path d="M0 46 l4 8 9 1 -7 7 2 9 -8 -5 -8 5 2 -9 -7 -7 9 -1z" fill="#C5A059"/>
+  </g>
+
+  <!-- Teks -->
+  <g font-family="Georgia, 'Times New Roman', serif">
+    <text x="52" y="92" fill="#C5A059" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="4">KEGIATAN</text>
+    <text x="52" y="156" fill="#FAF9F6" font-size="53" font-weight="700">WISUDA</text>
+    <text x="52" y="217" fill="#FAF9F6" font-size="53" font-weight="700">2026/2027</text>
+  </g>
+  <text x="54" y="259" fill="#EAF3ED" font-size="19" opacity=".88">Periode I · 348 Lulusan</text>
+  <rect x="52" y="283" width="96" height="4" rx="2" fill="#C5A059"/>
+  <text x="52" y="456" fill="#C5A059" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">BERITA UMN</text>
+  <text x="52" y="477" fill="#EAF3ED" font-family="Arial, Helvetica, sans-serif" font-size="11" opacity=".65" letter-spacing="1.2">UNIVERSITAS MUSLIM NUSANTARA</text>
+</svg>

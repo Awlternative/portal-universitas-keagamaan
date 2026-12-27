@@ -3,7 +3,7 @@
 Sumber desain: Google Stitch — Proyek **Portal Universitas Muslim Nusantara (UMN)** (`projects/10713864757958926627`), *Design System Asset*: `assets/canvas_node_node_9931087695510071153`.
 Selaras dengan **`docs/PRD.md`** dan catatan revisi di **`docs/prompt-desain.md`** (Revisi 1 & Revisi 2, 28 Desember 2026).
 
-> **Catatan Status Ekspor:** Seluruh informasi *design system* (`design-system.json`, `manifest.json`, `tokens.json`, `stitch-designMd.md`), referensi kode HTML komponen (`components/*.html`), metadata proyek (`project.json`), serta inventaris 14 layar (`screens.json`) telah diekspor. **File HTML mentah dari 14 layar individual belum dapat diunduh** karena koneksi Stitch MCP terputus saat *restart* server di tengah sesi sebelum `download_file` dapat dijalankan. Daftar *resource name* lengkap tiap layar tersedia di [`screens.json`](screens.json) dan [`screens/README.md`](screens/README.md) untuk diunduh ulang begitu Stitch MCP aktif kembali.
+> **Status Ekspor:** Seluruh informasi *design system* (`design-system.json`, `manifest.json`, `tokens.json`, `stitch-designMd.md`), referensi kode HTML komponen (`components/*.html`), metadata proyek (`project.json`), inventaris layar (`screens.json`), serta **seluruh 14 berkas HTML mentah layar individual (`screens/*.html`)** telah berhasil diunduh dan diverifikasi dari Stitch MCP.
 
 ---
 
@@ -261,13 +261,13 @@ Referensi lengkap dalam format JSON tersedia di [`screens.json`](screens.json) d
 
 | Halaman / Rute | Layar Desktop (`1366px`) | ID Node Desktop | Layar Mobile (`390px`) | ID Node Mobile | Status HTML |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| Beranda (`/`) | Beranda (Desktop 1366px) | `node_1129746028422076550` | Beranda (Mobile) | `node_10419546017498743865` | Menunggu unduh |
-| Daftar Agenda (`/kajian`) | Daftar Agenda Kajian (Desktop 1366px) | `node_15806294069122143139` | Daftar Agenda Kajian (Mobile) | `node_10164345331528370154` | Menunggu unduh |
-| Detail Agenda (`/kajian/{slug}`) | Detail Agenda Kajian (Desktop 1366px) | `node_5728689680470324649` | Detail Agenda Kajian (Mobile) | `node_14351857575711588992` | Menunggu unduh |
-| Berita, Pengumuman, Prodi & Fasilitas | Berita, Pengumuman, Prodi & Fasilitas (Desktop 1366px) | `node_1704743969953277555` | Berita, Pengumuman, Prodi & Fasilitas (Mobile) | `node_4312744386574208351` | Menunggu unduh |
-| Login Admin (`/login`) | Login Admin (Desktop 1366px) | `node_15670729628679734238` | Login Admin (Mobile) | `node_7076383624501851024` | Menunggu unduh |
-| Dashboard Admin (`/admin`) | Dashboard Admin (Desktop 1366px) | `node_7261723307300217690` | Dashboard Admin (Mobile) | `node_12495772672564627746` | Menunggu unduh |
-| Kelola & Form Agenda (`/admin/kajian`) | Kelola & Form Agenda Kajian Admin (Desktop 1366px) | `node_6396893629273295163` | Kelola & Form Agenda Kajian Admin (Mobile) | `node_14618843992080306013` | Menunggu unduh |
+| Beranda (`/`) | [`beranda-desktop.html`](screens/beranda-desktop.html) | `node_1129746028422076550` | [`beranda-mobile.html`](screens/beranda-mobile.html) | `node_10419546017498743865` | Terunduh |
+| Daftar Agenda (`/kajian`) | [`daftar-agenda-kajian-desktop.html`](screens/daftar-agenda-kajian-desktop.html) | `node_15806294069122143139` | [`daftar-agenda-kajian-mobile.html`](screens/daftar-agenda-kajian-mobile.html) | `node_10164345331528370154` | Terunduh |
+| Detail Agenda (`/kajian/{slug}`) | [`detail-agenda-kajian-desktop.html`](screens/detail-agenda-kajian-desktop.html) | `node_5728689680470324649` | [`detail-agenda-kajian-mobile.html`](screens/detail-agenda-kajian-mobile.html) | `node_14351857575711588992` | Terunduh |
+| Berita, Pengumuman, Prodi & Fasilitas | [`berita-pengumuman-prodi-fasilitas-desktop.html`](screens/berita-pengumuman-prodi-fasilitas-desktop.html) | `node_1704743969953277555` | [`berita-pengumuman-prodi-fasilitas-mobile.html`](screens/berita-pengumuman-prodi-fasilitas-mobile.html) | `node_4312744386574208351` | Terunduh |
+| Login Admin (`/login`) | [`login-admin-desktop.html`](screens/login-admin-desktop.html) | `node_15670729628679734238` | [`login-admin-mobile.html`](screens/login-admin-mobile.html) | `node_7076383624501851024` | Terunduh |
+| Dashboard Admin (`/admin`) | [`dashboard-admin-desktop.html`](screens/dashboard-admin-desktop.html) | `node_7261723307300217690` | [`dashboard-admin-mobile.html`](screens/dashboard-admin-mobile.html) | `node_12495772672564627746` | Terunduh |
+| Kelola & Form Agenda (`/admin/kajian`) | [`kelola-agenda-kajian-desktop.html`](screens/kelola-agenda-kajian-desktop.html) | `node_6396893629273295163` | [`kelola-agenda-kajian-mobile.html`](screens/kelola-agenda-kajian-mobile.html) | `node_14618843992080306013` | Terunduh |
 
 ---
 
@@ -281,4 +281,4 @@ Referensi lengkap dalam format JSON tersedia di [`screens.json`](screens.json) d
 - [`project.json`](project.json) — Metadata proyek dan tata letak kanvas `screenInstances` dari Stitch (`get_project`).
 - [`screens.json`](screens.json) — Daftar 14 layar lengkap dengan `htmlFile` *resource name* dan path target lokal.
 - [`components/`](components/) — 5 berkas HTML *sticker sheet* komponen (`badge.html`, `button.html`, `card.html`, `input-field.html`, `typography.html`).
-- [`screens/README.md`](screens/README.md) — Catatan status unduhan HTML layar individual.
+- [`screens/`](screens/) — 14 berkas HTML mentah layar desktop & mobile (termasuk gambar *base64* bawaan Stitch) dan [`screens/README.md`](screens/README.md).

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Masjid Kampus Al-Furqan Universitas Muslim Nusantara">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#115642"/>
+      <stop offset="1" stop-color="#0A3327"/>
+    </linearGradient>
+    <linearGradient id="dome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9D3A2"/>
+      <stop offset="1" stop-color="#C5A059"/>
+    </linearGradient>
+    <pattern id="stars" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M25 5l4 12.4L41.4 21.4 29 25.4 25 37.8l-4-12.4L8.6 21.4 21 17.4z" fill="none" stroke="#C5A059" stroke-opacity=".18" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#stars)"/>
+
+  <circle cx="640" cy="104" r="46" fill="#EAF3ED" opacity=".14"/>
+  <path d="M638 68a34 34 0 1 0 24 58 28 28 0 1 1-24-58z" fill="#C5A059" opacity=".9"/>
+
+  <!-- Lantai masjid -->
+  <rect x="0" y="410" width="800" height="90" fill="#08271D"/>
+  <g stroke="#C5A059" stroke-opacity=".25" stroke-width="2">
+    <line x1="80" y1="438" x2="720" y2="438"/>
+    <line x1="150" y1="466" x2="650" y2="466"/>
+  </g>
+
+  <!-- Menara -->
+  <g>
+    <rect x="126" y="176" width="38" height="234" fill="#0E4434"/>
+    <rect x="119" y="204" width="52" height="12" rx="3" fill="#C5A059"/>
+    <path d="M126 176c0-28 9-46 19-60 10 14 19 32 19 60z" fill="url(#dome)"/>
+    <line x1="145" y1="102" x2="145" y2="118" stroke="#C5A059" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Bangunan utama -->
+  <g>
+    <rect x="178" y="320" width="444" height="92" fill="#0E4434"/>
+    <rect x="172" y="314" width="456" height="14" rx="3" fill="#C5A059"/>
+    <path d="M400 156c-78 48-112 102-112 160h224c0-58-34-112-112-160z" fill="url(#dome)"/>
+    <path d="M400 156c-58 44-86 96-92 158" fill="none" stroke="#FAF9F6" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>
+    <line x1="400" y1="156" x2="400" y2="118" stroke="#C5A059" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="400" cy="114" r="7" fill="#C5A059"/>
+
+    <!-- Deretan lengkung -->
+    <g fill="#08291F">
+      <path d="M224 366c-18 0-30 15-30 34v12h60v-12c0-19-12-34-30-34z"/>
+      <path d="M300 366c-18 0-30 15-30 34v12h60v-12c0-19-12-34-30-34z"/>
+      <path d="M400 356c-28 0-46 24-46 54v2h92v-2c0-30-18-54-46-54z" fill="#0A3528"/>
+      <path d="M500 366c-18 0-30 15-30 34v12h60v-12c0-19-12-34-30-34z"/>
+      <path d="M576 366c-18 0-30 15-30 34v12h60v-12c0-19-12-34-30-34z"/>
+    </g>
+    <g fill="#C5A059" opacity=".5">
+      <path d="M400 362c-23 0-38 21-38 48v2h76v-2c0-27-15-48-38-48z"/>
+    </g>
+    <rect x="398" y="392" width="4" height="20" fill="#08291F" opacity=".8"/>
+  </g>
+
+  <!-- Ornamen lampu gantung -->
+  <g fill="#C5A059" opacity=".8">
+    <path d="M266 58l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>
+    <path d="M548 86l3 8.4 8.4 3-8.4 3-3 8.4-3-8.4-8.4-3 8.4-3z"/>
+    <circle cx="470" cy="68" r="3"/>
+    <circle cx="322" cy="102" r="2.4"/>
+  </g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Ilustrasi berita Seminar Nasional Ekonomi Syariah 2026">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#115642"/>
+      <stop offset="1" stop-color="#082C21"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9D3A2"/>
+      <stop offset="1" stop-color="#C5A059"/>
+    </linearGradient>
+    <pattern id="pattern" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M28 6l5 16.5L49.5 28 33 33l-5 16.5L23 33 6.5 28 23 22.5z" fill="none" stroke="#C5A059" stroke-opacity=".16" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#pattern)"/>
+  <circle cx="590" cy="258" r="204" fill="#C5A059" opacity=".08"/>
+
+  <!-- Bingkai lengkung mihrab -->
+  <path d="M452 432V238c0-88 54-148 138-148s138 60 138 148v194z" fill="#0C4031" stroke="#C5A059" stroke-width="2.5"/>
+  <path d="M472 414V240c0-74 46-128 118-128s118 54 118 128v174z" fill="none" stroke="#C5A059" stroke-opacity=".5" stroke-width="1.2"/>
+
+  <!-- Motif ilustrasi -->
+  <g transform="translate(590 268)">
+    <rect x="-116" y="-100" width="232" height="160" rx="12" fill="#FAF9F6"/>
+    <rect x="-104" y="-88" width="208" height="136" rx="6" fill="#0F4C3A"/>
+    <rect x="-86" y="-68" width="58" height="10" rx="5" fill="#C2FDE4" opacity=".7"/>
+    <rect x="-86" y="-50" width="38" height="8" rx="4" fill="#C2FDE4" opacity=".45"/>
+    <path d="M-82 24 L-42 -20 L-10 0 L34 -48 L80 -26" fill="none" stroke="#C5A059" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="-42" cy="-20" r="6" fill="#E9D3A2"/><circle cx="34" cy="-48" r="6" fill="#E9D3A2"/>
+    <rect x="-16" y="60" width="32" height="32" fill="#C5A059"/>
+    <path d="M-54 110 L0 90 L54 110" fill="none" stroke="#C5A059" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Teks -->
+  <g font-family="Georgia, 'Times New Roman', serif">
+    <text x="52" y="92" fill="#C5A059" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="4">KEGIATAN</text>
+    <text x="52" y="156" fill="#FAF9F6" font-size="60" font-weight="700">SEMINAR</text>
+    <text x="52" y="224" fill="#FAF9F6" font-size="60" font-weight="700">NASIONAL</text>
+  </g>
+  <text x="54" y="266" fill="#EAF3ED" font-size="19" opacity=".88">Ekonomi Syariah 2026</text>
+    <text x="54" y="292" fill="#EAF3ED" font-size="19" opacity=".88">Keuangan Berkelanjutan</text>
+  <rect x="52" y="316" width="96" height="4" rx="2" fill="#C5A059"/>
+  <text x="52" y="456" fill="#C5A059" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2">BERITA UMN</text>
+  <text x="52" y="477" fill="#EAF3ED" font-family="Arial, Helvetica, sans-serif" font-size="11" opacity=".65" letter-spacing="1.2">UNIVERSITAS MUSLIM NUSANTARA</text>
+</svg>

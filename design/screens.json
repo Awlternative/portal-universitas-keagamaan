@@ -1,7 +1,7 @@
 {
   "projectId": "10713864757958926627",
   "totalScreens": 14,
-  "note": "HTML layar individual belum terunduh karena koneksi Stitch MCP terputus saat restart server sebelum download_file dipanggil.",
+  "note": "Seluruh 14 berkas HTML layar telah berhasil diunduh dari Stitch MCP ke folder design/screens/.",
   "screens": [
     {
       "id": "node_1129746028422076550",
@@ -12,7 +12,8 @@
       "route": "/",
       "htmlFile": "projects/10713864757958926627/files/node_1129746028422076550",
       "targetLocalFile": "design/screens/beranda-desktop.html",
-      "downloaded": false
+      "downloaded": true,
+      "bytes": 5479155
     },
     {
       "id": "node_10419546017498743865",
@@ -23,7 +24,8 @@
       "route": "/",
       "htmlFile": "projects/10713864757958926627/files/node_10419546017498743865",
       "targetLocalFile": "design/screens/beranda-mobile.html",
-      "downloaded": false
+      "downloaded": true,
+      "bytes": 4409428
     },
     {
       "id": "node_15806294069122143139",
@@ -34,7 +36,8 @@
       "route": "/kajian",
       "htmlFile": "projects/10713864757958926627/files/node_15806294069122143139",
       "targetLocalFile": "design/screens/daftar-agenda-kajian-desktop.html",
-      "downloaded": false
+      "downloaded": true,
+      "bytes": 6587050
     },
     {
       "id": "node_10164345331528370154",
@@ -45,7 +48,8 @@
       "route": "/kajian",
       "htmlFile": "projects/10713864757958926627/files/node_10164345331528370154",
       "targetLocalFile": "design/screens/daftar-agenda-kajian-mobile.html",
-      "downloaded": false
+      "downloaded": true,
+      "bytes": 3297246
     },
     {
       "id": "node_5728689680470324649",
@@ -56,7 +60,8 @@
       "route": "/kajian/{slug}",
       "htmlFile": "projects/10713864757958926627/files/node_5728689680470324649",
       "targetLocalFile": "design/screens/detail-agenda-kajian-desktop.html",
-      "downloaded": false
+      "downloaded": true,
+      "bytes": 1111788
     },
     {
       "id": "node_14351857575711588992",
@@ -67,7 +72,8 @@
       "route": "/kajian/{slug}",
       "htmlFile": "projects/10713864757958926627/files/node_14351857575711588992",
       "targetLocalFile": "design/screens/detail-agenda-kajian-mobile.html",
-      "downloaded": false
+      "downloaded": true,
+      "bytes": 1106094
     },
     {
       "id": "node_1704743969953277555",
@@ -78,7 +84,8 @@
       "route": "/berita, /pengumuman, /program-studi, /fasilitas",
       "htmlFile": "projects/10713864757958926627/files/node_1704743969953277555",
       "targetLocalFile": "design/screens/berita-pengumuman-prodi-fasilitas-desktop.html",
-      "downloaded": false
+      "downloaded": true,
+      "bytes": 3446370
     },
     {
       "id": "node_4312744386574208351",
@@ -89,7 +96,8 @@
       "route": "/berita, /pengumuman, /program-studi, /fasilitas",
       "htmlFile": "projects/10713864757958926627/files/node_4312744386574208351",
       "targetLocalFile": "design/screens/berita-pengumuman-prodi-fasilitas-mobile.html",
-      "downloaded": false
+      "downloaded": true,
+      "bytes": 2387555
     },
     {
       "id": "node_15670729628679734238",
@@ -100,7 +108,8 @@
       "route": "/login",
       "htmlFile": "projects/10713864757958926627/files/node_15670729628679734238",
       "targetLocalFile": "design/screens/login-admin-desktop.html",
-      "downloaded": false
+      "downloaded": true,
+      "bytes": 10111
     },
     {
       "id": "node_7076383624501851024",
@@ -111,7 +120,8 @@
       "route": "/login",
       "htmlFile": "projects/10713864757958926627/files/node_7076383624501851024",
       "targetLocalFile": "design/screens/login-admin-mobile.html",
-      "downloaded": false
+      "downloaded": true,
+      "bytes": 9522
     },
     {
       "id": "node_7261723307300217690",
@@ -122,7 +132,8 @@
       "route": "/admin",
       "htmlFile": "projects/10713864757958926627/files/node_7261723307300217690",
       "targetLocalFile": "design/screens/dashboard-admin-desktop.html",
-      "downloaded": false
+      "downloaded": true,
+      "bytes": 22724
     },
     {
       "id": "node_12495772672564627746",
@@ -133,7 +144,8 @@
       "route": "/admin",
       "htmlFile": "projects/10713864757958926627/files/node_12495772672564627746",
       "targetLocalFile": "design/screens/dashboard-admin-mobile.html",
-      "downloaded": false
+      "downloaded": true,
+      "bytes": 17300
     },
     {
       "id": "node_6396893629273295163",
@@ -144,7 +156,8 @@
       "route": "/admin/kajian",
       "htmlFile": "projects/10713864757958926627/files/node_6396893629273295163",
       "targetLocalFile": "design/screens/kelola-agenda-kajian-desktop.html",
-      "downloaded": false
+      "downloaded": true,
+      "bytes": 1119451
     },
     {
       "id": "node_14618843992080306013",
@@ -155,7 +168,8 @@
       "route": "/admin/kajian",
       "htmlFile": "projects/10713864757958926627/files/node_14618843992080306013",
       "targetLocalFile": "design/screens/kelola-agenda-kajian-mobile.html",
-      "downloaded": false
+      "downloaded": true,
+      "bytes": 1112562
     }
   ]
 }

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Poster Kegiatan Kemahasiswaan Universitas Muslim Nusantara">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF6E4"/>
+      <stop offset="1" stop-color="#FFEFD7"/>
+    </linearGradient>
+    <pattern id="pattern" width="72" height="72" patternUnits="userSpaceOnUse">
+      <path d="M0 72V40a24 24 0 0 1 48 0v32M48 72V40a24 24 0 0 1 48 0v32" fill="none" stroke="#0F4C3A" stroke-opacity=".08" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#pattern)"/>
+  <circle cx="640" cy="120" r="150" fill="#C5A059" opacity=".16"/>
+
+  <!-- Lengkung hijau -->
+  <path d="M534 500V220c0-92 46-160 112-160s112 68 112 160v280z" fill="#0F4C3A"/>
+  <path d="M554 500V222c0-78 38-138 92-138s92 60 92 138v278z" fill="none" stroke="#C5A059" stroke-width="2" opacity=".7"/>
+
+  <!-- Motif kebersamaan: lingkaran orang -->
+  <g transform="translate(548 250)">
+    <circle cx="98" cy="92" r="72" fill="#C5A059" opacity=".14"/>
+    <g fill="#FAF9F6">
+      <circle cx="98" cy="52" r="20"/>
+      <path d="M58 122c0-26 16-44 40-44s40 18 40 44z"/>
+    </g>
+    <g fill="#E9D3A2">
+      <circle cx="42" cy="92" r="14"/>
+      <path d="M14 146c0-18 11-30 28-30 6 0 12 2 16 5-8 8-13 17-15 29z"/>
+      <circle cx="154" cy="92" r="14"/>
+      <path d="M182 146c0-18-11-30-28-30-6 0-12 2-16 5 8 8 13 17 15 29z"/>
+    </g>
+  </g>
+  <g fill="#C5A059" opacity=".85">
+    <path d="M560 86l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/>
+    <path d="M756 178l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+    <path d="M590 186l2.4 7.2 7.2 2.4-7.2 2.4-2.4 7.2-2.4-7.2-7.2-2.4 7.2-2.4z"/>
+  </g>
+
+  <!-- Teks -->
+  <g font-family="Georgia, 'Times New Roman', serif">
+    <text x="56" y="118" fill="#775A19" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" letter-spacing="4">BERSAMA BERMANFAAT</text>
+    <text x="56" y="206" fill="#0F4C3A" font-size="78" font-weight="700">KEGIATAN</text>
+    <text x="58" y="250" fill="#3D4756" font-size="25">Kemahasiswaan, Sosial &amp;</text>
+    <text x="58" y="284" fill="#3D4756" font-size="25">Pengabdian Masyarakat</text>
+  </g>
+  <rect x="56" y="316" width="112" height="4" rx="2" fill="#C5A059"/>
+  <text x="56" y="446" fill="#0F4C3A" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="2">UNIVERSITAS MUSLIM NUSANTARA</text>
+  <text x="56" y="470" fill="#3D4756" font-family="Arial, Helvetica, sans-serif" font-size="12" opacity=".8" letter-spacing="1">BANJARMASIN, KALIMANTAN SELATAN</text>
+</svg>

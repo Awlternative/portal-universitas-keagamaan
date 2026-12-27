@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 560" role="img" aria-label="Ilustrasi masjid dan gedung kampus Universitas Muslim Nusantara">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#115642"/>
+      <stop offset=".65" stop-color="#0F4C3A"/>
+      <stop offset="1" stop-color="#082C21"/>
+    </linearGradient>
+    <linearGradient id="dome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E9D3A2"/>
+      <stop offset=".5" stop-color="#C5A059"/>
+      <stop offset="1" stop-color="#8C6B2C"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#EAF3ED" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#EAF3ED" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="stars" width="52" height="52" patternUnits="userSpaceOnUse">
+      <path d="M26 5l4.2 13.3L43.5 22.5l-13.3 4.2L26 40l-4.2-13.3L8.5 22.5l13.3-4.2z" fill="none" stroke="#C5A059" stroke-opacity=".18" stroke-width="1"/>
+      <circle cx="26" cy="22.5" r="2" fill="#C5A059" fill-opacity=".14"/>
+    </pattern>
+  </defs>
+
+  <rect width="720" height="560" fill="url(#sky)"/>
+  <rect width="720" height="560" fill="url(#stars)"/>
+
+  <circle cx="565" cy="118" r="175" fill="url(#glow)"/>
+  <circle cx="565" cy="118" r="52" fill="#EAF3ED" opacity=".13"/>
+  <path d="M562 78a40 40 0 1 0 28 68 33 33 0 1 1-28-68z" fill="#C5A059" opacity=".9"/>
+
+  <g fill="#EAF3ED" opacity=".7">
+    <circle cx="96" cy="84" r="2.2"/>
+    <circle cx="148" cy="142" r="1.6"/>
+    <circle cx="664" cy="194" r="1.8"/>
+    <circle cx="438" cy="72" r="1.5"/>
+    <circle cx="82" cy="212" r="1.5"/>
+  </g>
+
+  <path d="M0 404c120-58 214-42 302-12 102-50 222-62 418-4v172H0z" fill="#0A3327"/>
+  <path d="M0 448c150-34 260-22 372 2 120-28 220-34 348-6v116H0z" fill="#08291F"/>
+
+  <!-- Gedung kampus kiri & kanan -->
+  <g>
+    <rect x="34" y="306" width="132" height="170" rx="4" fill="#0E4434"/>
+    <rect x="34" y="300" width="132" height="12" rx="3" fill="#C5A059" opacity=".85"/>
+    <g fill="#082A20">
+      <path d="M58 350c-10 0-17 8-17 19v38h34v-38c0-11-7-19-17-19z"/>
+      <path d="M96 350c-10 0-17 8-17 19v38h34v-38c0-11-7-19-17-19z"/>
+      <path d="M134 350c-10 0-17 8-17 19v38h34v-38c0-11-7-19-17-19z"/>
+    </g>
+    <rect x="40" y="418" width="120" height="8" fill="#C5A059" opacity=".35"/>
+
+    <rect x="564" y="292" width="128" height="184" rx="4" fill="#0E4434"/>
+    <rect x="564" y="286" width="128" height="12" rx="3" fill="#C5A059" opacity=".85"/>
+    <g fill="#082A20">
+      <path d="M592 338c-10 0-17 8-17 19v38h34v-38c0-11-7-19-17-19z"/>
+      <path d="M630 338c-10 0-17 8-17 19v38h34v-38c0-11-7-19-17-19z"/>
+      <path d="M668 338c-10 0-17 8-17 19v38h34v-38c0-11-7-19-17-19z"/>
+    </g>
+    <rect x="570" y="418" width="116" height="8" fill="#C5A059" opacity=".35"/>
+  </g>
+
+  <!-- Menara kiri -->
+  <g>
+    <rect x="178" y="196" width="34" height="274" fill="#0E4434"/>
+    <rect x="178" y="196" width="8" height="274" fill="#C5A059" opacity=".3"/>
+    <rect x="171" y="218" width="48" height="11" rx="3" fill="#C5A059"/>
+    <rect x="171" y="302" width="48" height="9" rx="3" fill="#C5A059" opacity=".75"/>
+    <path d="M178 196c0-27 8-45 17-58 9 13 17 31 17 58z" fill="url(#dome)"/>
+    <line x1="195" y1="124" x2="195" y2="140" stroke="#C5A059" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="195" cy="121" r="4" fill="#C5A059"/>
+  </g>
+
+  <!-- Menara kanan -->
+  <g>
+    <rect x="510" y="180" width="34" height="290" fill="#0E4434"/>
+    <rect x="510" y="180" width="8" height="290" fill="#C5A059" opacity=".3"/>
+    <rect x="503" y="202" width="48" height="11" rx="3" fill="#C5A059"/>
+    <rect x="503" y="286" width="48" height="9" rx="3" fill="#C5A059" opacity=".75"/>
+    <path d="M510 180c0-27 8-45 17-58 9 13 17 31 17 58z" fill="url(#dome)"/>
+    <line x1="527" y1="108" x2="527" y2="124" stroke="#C5A059" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="527" cy="105" r="4" fill="#C5A059"/>
+  </g>
+
+  <!-- Masjid utama -->
+  <g>
+    <rect x="232" y="334" width="256" height="152" fill="#0E4434"/>
+    <rect x="226" y="328" width="268" height="14" rx="3" fill="#C5A059"/>
+    <rect x="232" y="370" width="256" height="4" fill="#C5A059" opacity=".3"/>
+
+    <path d="M360 162C298 202 270 266 270 328h180c0-62-28-126-90-166z" fill="url(#dome)"/>
+    <path d="M360 162c-48 42-70 102-72 162" fill="none" stroke="#FAF9F6" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>
+    <path d="M360 170c42 40 64 98 68 154" fill="none" stroke="#6E5320" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+    <line x1="360" y1="162" x2="360" y2="124" stroke="#C5A059" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="360" cy="120" r="7" fill="#C5A059"/>
+
+    <path d="M360 384c-31 0-48 27-48 58v44h96v-44c0-31-17-58-48-58z" fill="#08291F"/>
+    <path d="M360 389c-26 0-41 24-41 53v44h82v-44c0-29-15-53-41-53z" fill="#C5A059" opacity=".24"/>
+    <rect x="358" y="444" width="4" height="42" fill="#C5A059" opacity=".6"/>
+
+    <g fill="#08291F">
+      <path d="M270 398c-13 0-22 11-22 25v42h44v-42c0-14-9-25-22-25z"/>
+      <path d="M450 398c13 0 22 11 22 25v42h-44v-42c0-14 9-25 22-25z"/>
+    </g>
+    <g fill="#C5A059" opacity=".55">
+      <path d="M270 405c-9 0-16 9-16 20v36h32v-36c0-11-7-20-16-20z"/>
+      <path d="M450 405c9 0 16 9 16 20v36h-32v-36c0-11 7-20 16-20z"/>
+    </g>
+  </g>
+
+  <!-- Halaman & kolam refleksi -->
+  <rect x="0" y="484" width="720" height="76" fill="#08241B"/>
+  <g stroke="#C5A059" stroke-opacity=".32" stroke-width="2" stroke-linecap="round">
+    <line x1="150" y1="502" x2="570" y2="502"/>
+    <line x1="200" y1="518" x2="520" y2="518"/>
+    <line x1="248" y1="534" x2="472" y2="534"/>
+  </g>
+  <g fill="#C5A059" opacity=".45">
+    <circle cx="118" cy="466" r="7"/>
+    <circle cx="134" cy="466" r="7"/>
+    <circle cx="586" cy="466" r="7"/>
+    <circle cx="602" cy="466" r="7"/>
+  </g>
+</svg>

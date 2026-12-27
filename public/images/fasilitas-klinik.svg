@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Klinik Kesehatan Kampus Universitas Muslim Nusantara">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FAF9F6"/>
+      <stop offset="1" stop-color="#EAF3ED"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9D3A2"/>
+      <stop offset="1" stop-color="#C5A059"/>
+    </linearGradient>
+    <pattern id="pattern" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M0 72V44a22 22 0 0 1 44 0v28M44 72V44a22 22 0 0 1 44 0v28" fill="none" stroke="#0F4C3A" stroke-opacity=".07" stroke-width="1.4"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#pattern)"/>
+  <circle cx="676" cy="98" r="52" fill="#C5A059" opacity=".18"/>
+  <circle cx="676" cy="98" r="32" fill="none" stroke="#C5A059" stroke-width="3" opacity=".7"/>
+  <rect y="394" width="800" height="106" fill="#DCE5DE"/>
+  <path d="M0 394H800" stroke="#BFC9C3" stroke-width="2"/>
+  <path d="M400 394L352 500H448L400 394Z" fill="#FAF9F6" opacity=".85"/>
+  <rect x="196" y="178" width="408" height="216" fill="#FAF9F6" stroke="#BFC9C3" stroke-width="2"/>
+  <rect x="176" y="156" width="448" height="26" rx="6" fill="#0F4C3A"/>
+  <rect x="176" y="182" width="448" height="5" fill="#C5A059"/>
+  <rect x="318" y="110" width="164" height="50" rx="12" fill="#0F4C3A"/>
+  <rect x="392" y="120" width="16" height="30" rx="3" fill="#E9D3A2"/>
+  <rect x="385" y="127" width="30" height="16" rx="3" fill="#E9D3A2"/>
+  <g>
+    <rect x="232" y="214" width="96" height="74" rx="6" fill="#D9E3F6" stroke="#C5A059" stroke-width="2"/>
+    <path d="M280 214V288M232 251H328" stroke="#C5A059" stroke-width="2" opacity=".7"/>
+    <rect x="472" y="214" width="96" height="74" rx="6" fill="#D9E3F6" stroke="#C5A059" stroke-width="2"/>
+    <path d="M520 214V288M472 251H568" stroke="#C5A059" stroke-width="2" opacity=".7"/>
+  </g>
+  <path d="M330 282L470 282L482 306H318Z" fill="#C5A059"/>
+  <rect x="348" y="306" width="104" height="88" rx="6" fill="#0F4C3A"/>
+  <rect x="360" y="318" width="36" height="76" rx="3" fill="#C2FDE4" opacity=".85"/>
+  <rect x="404" y="318" width="36" height="76" rx="3" fill="#C2FDE4" opacity=".85"/>
+  <path d="M444 332H472V352H444" fill="none" stroke="#E9D3A2" stroke-width="4"/>
+  <rect x="320" y="394" width="160" height="12" fill="#BFC9C3"/>
+  <rect x="296" y="406" width="208" height="12" fill="#DCE5DE" stroke="#BFC9C3" stroke-width="1.5"/>
+  <g>
+    <rect x="132" y="392" width="34" height="44" rx="4" fill="#C5A059"/>
+    <path d="M149 392C120 380 118 352 149 356C180 352 178 380 149 392Z" fill="#0F4C3A"/>
+    <path d="M149 388C132 380 131 362 149 365C167 362 166 380 149 388Z" fill="#115642"/>
+  </g>
+  <g>
+    <rect x="636" y="392" width="34" height="44" rx="4" fill="#C5A059"/>
+    <path d="M653 392C624 380 622 352 653 356C684 352 682 380 653 392Z" fill="#0F4C3A"/>
+    <path d="M653 388C636 380 635 362 653 365C671 362 670 380 653 388Z" fill="#115642"/>
+  </g>
+  <g fill="none" stroke="#C5A059" stroke-width="4" stroke-linecap="round" opacity=".8">
+    <path d="M600 130h18l8-16 10 32 8-16h16"/>
+  </g>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" role="img" aria-label="Ilustrasi Mohammad Habibie, Rektor Universitas Muslim Nusantara">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4F8F4"/>
+      <stop offset="1" stop-color="#EAF3ED"/>
+    </linearGradient>
+    <linearGradient id="arch" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#115642"/>
+      <stop offset="1" stop-color="#0A3528"/>
+    </linearGradient>
+    <pattern id="stars" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M22 4l3.4 11.3L36.7 18l-11.3 3.4L22 32.7l-3.4-11.3L7.3 18l11.3-3.4z" fill="none" stroke="#C5A059" stroke-opacity=".2" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="480" height="560" fill="url(#bg)"/>
+
+  <!-- Bingkai lengkung arsitektural -->
+  <path d="M64 560V212C64 112 142 36 240 36s176 76 176 176v348z" fill="url(#arch)"/>
+  <path d="M80 560V214C80 122 151 52 240 52s160 70 160 162v346z" fill="none" stroke="#C5A059" stroke-width="2" opacity=".75"/>
+  <path d="M64 560V212C64 112 142 36 240 36s176 76 176 176v348z" fill="url(#stars)" opacity=".8"/>
+
+  <!-- Ornamen bulan & bintang -->
+  <g fill="#C5A059" opacity=".75">
+    <circle cx="366" cy="118" r="15"/>
+    <circle cx="373" cy="113" r="13" fill="#0E4434"/>
+    <path d="M112 128l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+    <path d="M354 190l2.2 6.6 6.6 2.2-6.6 2.2-2.2 6.6-2.2-6.6-6.6-2.2 6.6-2.2z"/>
+  </g>
+
+  <!-- Figur pimpinan (ilustrasi formal) -->
+  <g>
+    <!-- Badan / jas -->
+    <path d="M104 560c4-88 52-142 136-158 84 16 132 70 136 158z" fill="#0A2F24"/>
+    <path d="M104 560c4-88 52-142 136-158 84 16 132 70 136 158z" fill="none" stroke="#C5A059" stroke-width="2" opacity=".35"/>
+    <!-- Kemeja & kerah -->
+    <path d="M196 410l44 68 44-68-30-14h-28z" fill="#FAF9F6"/>
+    <path d="M214 400l26 78 26-78-14-8h-24z" fill="#EAF3ED"/>
+    <path d="M240 478l-11 82h22z" fill="#C5A059"/>
+    <!-- Dasi -->
+    <path d="M240 478l-6 12 6 56 6-56z" fill="#775A19"/>
+    <!-- Leher -->
+    <path d="M212 360h56v58c-8 16-20 24-28 24s-20-8-28-24z" fill="#C68E66"/>
+    <!-- Kepala -->
+    <ellipse cx="240" cy="286" rx="70" ry="84" fill="#D9A47C"/>
+    <path d="M172 280c-4-52 26-88 68-88s72 36 68 88c-10-28-32-44-68-44s-58 16-68 44z" fill="#B97F57" opacity=".35"/>
+    <!-- Telinga -->
+    <ellipse cx="170" cy="292" rx="11" ry="18" fill="#D19A72"/>
+    <ellipse cx="310" cy="292" rx="11" ry="18" fill="#D19A72"/>
+    <!-- Peci hitam -->
+    <path d="M170 228c4-42 34-66 70-66s66 24 70 66l-8 8c-12-26-32-38-62-38s-50 12-62 38z" fill="#1F2937"/>
+    <path d="M176 224c26-12 102-12 128 0" fill="none" stroke="#C5A059" stroke-width="2" opacity=".6"/>
+    <!-- Aksen wajah minimalis -->
+    <path d="M206 286c8-5 18-5 26 0" fill="none" stroke="#6B4A32" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M248 286c8-5 18-5 26 0" fill="none" stroke="#6B4A32" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M240 302v20" fill="none" stroke="#B97F57" stroke-width="3" stroke-linecap="round"/>
+    <path d="M220 340c12 8 28 8 40 0" fill="none" stroke="#7C4B32" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Lencana emas -->
+    <circle cx="328" cy="488" r="8" fill="#C5A059"/>
+    <circle cx="328" cy="488" r="3" fill="#0F4C3A"/>
+  </g>
+
+  <!-- Bidang bawah -->
+  <rect x="0" y="530" width="480" height="30" fill="#0F4C3A"/>
+  <rect x="0" y="530" width="480" height="6" fill="#C5A059" opacity=".8"/>
+</svg>

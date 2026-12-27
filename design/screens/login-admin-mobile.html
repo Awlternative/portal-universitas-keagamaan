@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin (Mobile) — Universitas Muslim Nusantara</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="0dd336532a6ca3de===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'hijau-zamrud': '#0F4C3A',
+        'emas-lembut': '#C5A059',
+        'putih-gading': '#FAF9F6',
+        'abu-gelap': '#1F2937',
+        'accent': '#C5A059',
+        'on-accent': '#261900',
+        'primary': '#0F4C3A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#C2FDE4',
+        'on-primary-container': '#002117',
+        'secondary': '#775A19',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEFD7',
+        'on-secondary-container': '#412D00',
+        'surface': '#FAF9F6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EAF3ED',
+        'surface-container': '#DCE5DE',
+        'on-surface': '#1F2937',
+        'on-surface-variant': '#3D4756',
+        'outline': '#57605C',
+        'outline-variant': '#BFC9C3',
+        'status-scheduled-bg': '#C2FDE4',
+        'status-scheduled-text': '#003829',
+        'status-completed-bg': '#D9E3F6',
+        'status-completed-text': '#27313F',
+        'status-cancelled-bg': '#FFDAD6',
+        'status-cancelled-text': '#690005',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"PT Sans"', 'sans-serif'],
+        'body': ['"PT Sans"', 'sans-serif'],
+        'label': ['"PT Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col justify-center px-gutter-md py-gutter-xl">
+
+  <main class="w-full flex flex-col gap-gutter-lg">
+    <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Logo & Judul -->
+      <div class="flex flex-col items-center text-center gap-gutter-sm">
+        <svg class="w-12 h-12 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="8" fill="#0F4C3A"></rect>
+          <path d="M20 7L24 14H31L26.5 20L31 26H24L20 33L16 26H9L13.5 20L9 14H16L20 7Z" stroke="#C5A059" stroke-width="1.75" fill="none"></path>
+          <circle cx="20" cy="20" r="3.5" fill="#C5A059"></circle>
+        </svg>
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-md text-primary" data-design-text-token="headline-md">Portal Administrasi UMN</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Masuk untuk mengelola agenda kajian dan informasi kampus.</p>
+        </div>
+      </div>
+
+      <!-- Ruang Pesan Error Validasi -->
+      <div role="alert" class="bg-status-cancelled-bg text-status-cancelled-text rounded p-gutter-md flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined shrink-0" aria-hidden="true">error</span>
+        <span class="font-body text-body-md" data-design-text-token="body-md">Email atau kata sandi tidak sesuai. Gunakan akun resmi UMN.</span>
+      </div>
+
+      <!-- Form Login -->
+      <form class="flex flex-col gap-gutter-md" novalidate>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email Resmi</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-outline pointer-events-none" aria-hidden="true">mail</span>
+            <input type="email" value="admin@umn-banjarmasin.ac.id" placeholder="nama@umn-banjarmasin.ac.id" class="w-full rounded border border-outline-variant bg-surface px-gutter-md pl-10 py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Password</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-outline pointer-events-none" aria-hidden="true">lock</span>
+            <input type="password" value="••••••••••••" placeholder="Masukkan kata sandi" autocomplete="current-password" class="w-full rounded border border-outline-variant bg-surface px-gutter-md pl-10 py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </label>
+
+        <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm w-full bg-primary text-on-primary font-label text-label-lg px-gutter-lg py-gutter-sm rounded hover:opacity-90 mt-gutter-xs" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-on-primary" aria-hidden="true">login</span>
+          <span>Masuk</span>
+        </button>
+      </form>
+
+      <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+        <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary" data-design-text-token="label-md">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span>Kembali ke Beranda</span>
+        </a>
+      </div>
+    </section>
+
+    <p class="text-center font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">© 2026 Universitas Muslim Nusantara</p>
+  </main>
+
+
+
+</body></html>

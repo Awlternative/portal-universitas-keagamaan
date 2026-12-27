@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Aula Serbaguna dan Ruang Kuliah Universitas Muslim Nusantara">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#115642"/>
+      <stop offset="1" stop-color="#082C21"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9D3A2"/>
+      <stop offset="1" stop-color="#C5A059"/>
+    </linearGradient>
+    <pattern id="pattern" width="56" height="56" patternUnits="userSpaceOnUse"><path d="M28 6l5 16.5L49.5 28 33 33l-5 16.5L23 33 6.5 28 23 22.5z" fill="none" stroke="#C5A059" stroke-opacity=".16" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <rect width="800" height="500" fill="url(#pattern)"/>
+  <g opacity=".1" fill="#E9D3A2">
+    <path d="M40 0H180L420 380H300Z"/><path d="M760 0H620L380 380H500Z"/>
+  </g>
+  <rect x="150" y="92" width="500" height="250" rx="8" fill="#0B3A2C" stroke="#C5A059" stroke-width="2"/>
+  <path d="M400 122C340 160 312 204 312 250H488C488 204 460 160 400 122Z" fill="none" stroke="#C5A059" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M400 176l12 27 30 4-22 21 5 30-25-15-25 15 5-30-22-21 30-4z" fill="#C5A059" opacity=".9"/>
+  <path d="M596 60C606 144 606 270 586 372H740V56H596Z" fill="url(#gold)" opacity=".72"/>
+  <path d="M60 56H204C194 144 194 270 214 372H60Z" fill="url(#gold)" opacity=".72"/>
+  <g stroke="#775A19" stroke-width="3" opacity=".5" fill="none">
+    <path d="M96 64C84 160 84 270 96 372"/><path d="M136 64C128 160 128 270 136 372"/><path d="M176 64C172 160 172 270 176 372"/>
+    <path d="M704 64C716 160 716 270 704 372"/><path d="M664 64C672 160 672 270 664 372"/><path d="M624 64C628 160 628 270 624 372"/>
+  </g>
+  <path d="M60 44H740V92C710 118 680 92 650 104C620 118 590 92 560 104C530 118 500 92 470 104C440 118 410 92 380 104C350 118 320 92 290 104C260 118 230 92 200 104C170 118 140 92 110 104C90 112 74 102 60 92Z" fill="#C5A059"/>
+  <rect x="60" y="44" width="680" height="14" fill="#775A19"/>
+  <rect x="356" y="272" width="88" height="100" rx="6" fill="#FAF9F6"/>
+  <rect x="356" y="272" width="88" height="18" rx="6" fill="#C5A059"/>
+  <circle cx="400" cy="320" r="16" fill="#0F4C3A"/>
+  <path d="M400 312l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z" fill="#E9D3A2"/>
+  <rect x="40" y="372" width="720" height="26" rx="4" fill="#775A19"/>
+  <rect x="40" y="398" width="720" height="16" fill="#C5A059"/>
+  <g stroke="#775A19" stroke-width="2" opacity=".45">
+    <path d="M120 372V398M200 372V398M280 372V398M360 372V398M440 372V398M520 372V398M600 372V398M680 372V398"/>
+  </g>
+  <g fill="#0A3528">
+    <circle cx="86" cy="446" r="24"/><rect x="54" y="462" width="64" height="40" rx="14"/>
+    <circle cx="210" cy="452" r="26"/><rect x="176" y="468" width="68" height="34" rx="14"/>
+    <circle cx="342" cy="446" r="24"/><rect x="310" y="462" width="64" height="40" rx="14"/>
+    <circle cx="470" cy="454" r="26"/><rect x="436" y="470" width="68" height="34" rx="14"/>
+    <circle cx="602" cy="446" r="24"/><rect x="570" y="462" width="64" height="40" rx="14"/>
+    <circle cx="722" cy="454" r="26"/><rect x="688" y="470" width="68" height="34" rx="14"/>
+  </g>
+  <g fill="#0F4C3A">
+    <circle cx="148" cy="490" r="26"/><circle cx="276" cy="494" r="26"/><circle cx="406" cy="490" r="26"/><circle cx="536" cy="494" r="26"/><circle cx="666" cy="490" r="26"/>
+  </g>
+</svg>
