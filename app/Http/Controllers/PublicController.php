@@ -2,58 +2,73 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\PortalContent;
-use Carbon\CarbonImmutable;
+use App\Models\Announcement;
+use App\Models\Facility;
+use App\Models\News;
+use App\Models\ReligiousEvent;
+use App\Models\StudyProgram;
 use Carbon\CarbonInterface;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
-use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Str;
 
 class PublicController extends Controller
 {
-    public const CATEGORIES = [
-        'kajian' => 'Kajian',
-        'seminar' => 'Seminar',
-        'peringatan' => 'Peringatan',
-        'kegiatan' => 'Kegiatan',
-    ];
+    public const CATEGORIES = ReligiousEvent::CATEGORIES;
 
-    public const STATUSES = [
-        'terjadwal' => 'Terjadwal',
-        'selesai' => 'Selesai',
-        'dibatalkan' => 'Dibatalkan',
-    ];
-
-    public const NEWS_CATEGORIES = [
-        'akademik' => 'Akademik',
-        'prestasi' => 'Prestasi',
-        'kegiatan' => 'Kegiatan',
-        'kerja-sama' => 'Kerja Sama',
-        'pengabdian' => 'Pengabdian',
-    ];
-
-    public function __construct(private readonly PortalContent $content) {}
+    public const STATUSES = ReligiousEvent::STATUSES;
 
     /**
      * Beranda publik (/).
      */
     public function home(): View
     {
-        $events = $this->orderedEvents($this->content->events());
+        $upcomingEvents = ReligiousEvent::query()
+            ->where('status', 'terjadwal')
+            ->orderBy('event_date')
+            ->orderBy('start_time')
+            ->limit(3)
+            ->get()
+            ->map(fn (ReligiousEvent $event): array => $this->decorateEvent($event))
+            ->all();
 
-        $upcomingEvents = array_slice(
-            array_values(array_filter($events, fn (array $event) => $event['status'] === 'terjadwal')),
-            0,
-            3
-        );
+        $news = News::query()
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->limit(3)
+            ->get()
+            ->map(fn (News $item): array => $this->decorateNews($item))
+            ->all();
+
+        $announcements = Announcement::query()
+            ->activePublic()
+            ->orderByDesc('start_date')
+            ->orderByDesc('id')
+            ->limit(3)
+            ->get()
+            ->map(fn (Announcement $item): array => $this->decorateAnnouncement($item))
+            ->all();
+
+        $studyPrograms = StudyProgram::query()
+            ->orderBy('id')
+            ->limit(3)
+            ->get()
+            ->map(fn (StudyProgram $item): array => $this->decorateProgram($item))
+            ->all();
+
+        $facilities = Facility::query()
+            ->orderBy('id')
+            ->limit(3)
+            ->get()
+            ->map(fn (Facility $item): array => $this->decorateFacility($item))
+            ->all();
 
         return view('home', [
             'upcomingEvents' => $upcomingEvents,
-            'news' => array_slice($this->orderedNews(), 0, 3),
-            'announcements' => array_slice($this->activeAnnouncements(), 0, 3),
-            'studyPrograms' => array_slice($this->orderedPrograms(), 0, 3),
-            'facilities' => array_slice($this->orderedFacilities(), 0, 3),
+            'news' => $news,
+            'announcements' => $announcements,
+            'studyPrograms' => $studyPrograms,
+            'facilities' => $facilities,
         ]);
     }
 
@@ -62,7 +77,7 @@ class PublicController extends Controller
      */
     public function eventsIndex(Request $request): View
     {
-        $searchInput = $request->query('search');
+        $searchInput = $request->query('q', $request->query('search'));
         $search = is_string($searchInput) ? mb_substr(trim($searchInput), 0, 100) : '';
 
         $categoryInput = $request->query('category');
@@ -75,27 +90,23 @@ class PublicController extends Controller
             ? $statusInput
             : '';
 
-        $events = $this->orderedEvents($this->content->events());
-
-        if ($category !== '') {
-            $events = array_values(array_filter($events, fn (array $event) => $event['category'] === $category));
-        }
-
-        if ($status !== '') {
-            $events = array_values(array_filter($events, fn (array $event) => $event['status'] === $status));
-        }
-
-        if ($search !== '') {
-            $needle = Str::lower($search);
-            $events = array_values(array_filter($events, function (array $event) use ($needle): bool {
-                $haystack = Str::lower($event['title'].' '.$event['speaker']);
-
-                return Str::contains($haystack, $needle);
-            }));
-        }
+        $events = ReligiousEvent::query()
+            ->when($category !== '', fn ($query) => $query->where('category', $category))
+            ->when($status !== '', fn ($query) => $query->where('status', $status))
+            ->when($search !== '', function ($query) use ($search): void {
+                $needle = '%'.mb_strtolower($search).'%';
+                $query->where(function ($sub) use ($needle): void {
+                    $sub->whereRaw('LOWER(title) LIKE ?', [$needle])
+                        ->orWhereRaw('LOWER(speaker) LIKE ?', [$needle]);
+                });
+            })
+            ->orderedUpcomingFirst()
+            ->paginate(9)
+            ->withQueryString()
+            ->through(fn (ReligiousEvent $event): array => $this->decorateEvent($event));
 
         return view('events.index', [
-            'events' => $this->paginate($request, $events, 9),
+            'events' => $events,
             'search' => $search,
             'category' => $category,
             'status' => $status,
@@ -109,42 +120,29 @@ class PublicController extends Controller
      */
     public function eventsShow(string $slug): View
     {
-        $event = null;
-
-        foreach ($this->content->events() as $item) {
-            if ($item['slug'] === $slug) {
-                $event = $this->decorateEvent($item);
-                break;
-            }
-        }
-
-        abort_if($event === null, 404);
+        $event = ReligiousEvent::query()
+            ->where('slug', $slug)
+            ->firstOrFail();
 
         return view('events.show', [
-            'event' => $event,
+            'event' => $this->decorateEvent($event),
         ]);
     }
 
     /**
      * Daftar Berita kampus (/berita).
      */
-    public function newsIndex(Request $request): View
+    public function newsIndex(): View
     {
-        $categoryInput = $request->query('category');
-        $category = is_string($categoryInput) && array_key_exists($categoryInput, self::NEWS_CATEGORIES)
-            ? $categoryInput
-            : '';
-
-        $news = $this->orderedNews();
-
-        if ($category !== '') {
-            $news = array_values(array_filter($news, fn (array $item) => $item['category'] === $category));
-        }
+        $news = News::query()
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->paginate(6)
+            ->withQueryString()
+            ->through(fn (News $item): array => $this->decorateNews($item));
 
         return view('news.index', [
-            'news' => $this->paginate($request, $news, 6),
-            'category' => $category,
-            'categories' => self::NEWS_CATEGORIES,
+            'news' => $news,
         ]);
     }
 
@@ -153,29 +151,30 @@ class PublicController extends Controller
      */
     public function newsShow(string $slug): View
     {
-        $article = null;
-
-        foreach ($this->orderedNews() as $item) {
-            if ($item['slug'] === $slug) {
-                $article = $item;
-                break;
-            }
-        }
-
-        abort_if($article === null, 404);
+        $article = News::query()
+            ->where('slug', $slug)
+            ->firstOrFail();
 
         return view('news.show', [
-            'article' => $article,
+            'article' => $this->decorateNews($article),
         ]);
     }
 
     /**
      * Daftar Pengumuman aktif (/pengumuman).
      */
-    public function announcementsIndex(Request $request): View
+    public function announcementsIndex(): View
     {
+        $announcements = Announcement::query()
+            ->activePublic()
+            ->orderByDesc('start_date')
+            ->orderByDesc('id')
+            ->paginate(6)
+            ->withQueryString()
+            ->through(fn (Announcement $item): array => $this->decorateAnnouncement($item));
+
         return view('announcements.index', [
-            'announcements' => $this->paginate($request, $this->activeAnnouncements(), 6),
+            'announcements' => $announcements,
         ]);
     }
 
@@ -184,29 +183,29 @@ class PublicController extends Controller
      */
     public function announcementsShow(string $slug): View
     {
-        $announcement = null;
-
-        foreach ($this->activeAnnouncements() as $item) {
-            if ($item['slug'] === $slug) {
-                $announcement = $item;
-                break;
-            }
-        }
-
-        abort_if($announcement === null, 404);
+        $announcement = Announcement::query()
+            ->activePublic()
+            ->where('slug', $slug)
+            ->firstOrFail();
 
         return view('announcements.show', [
-            'announcement' => $announcement,
+            'announcement' => $this->decorateAnnouncement($announcement),
         ]);
     }
 
     /**
      * Daftar Program Studi (/program-studi).
      */
-    public function programsIndex(Request $request): View
+    public function programsIndex(): View
     {
+        $programs = StudyProgram::query()
+            ->orderBy('id')
+            ->paginate(6)
+            ->withQueryString()
+            ->through(fn (StudyProgram $item): array => $this->decorateProgram($item));
+
         return view('programs.index', [
-            'programs' => $this->paginate($request, $this->orderedPrograms(), 6),
+            'programs' => $programs,
         ]);
     }
 
@@ -215,29 +214,28 @@ class PublicController extends Controller
      */
     public function programsShow(string $slug): View
     {
-        $program = null;
-
-        foreach ($this->orderedPrograms() as $item) {
-            if ($item['slug'] === $slug) {
-                $program = $item;
-                break;
-            }
-        }
-
-        abort_if($program === null, 404);
+        $program = StudyProgram::query()
+            ->where('slug', $slug)
+            ->firstOrFail();
 
         return view('programs.show', [
-            'program' => $program,
+            'program' => $this->decorateProgram($program),
         ]);
     }
 
     /**
      * Daftar Fasilitas Kampus (/fasilitas).
      */
-    public function facilitiesIndex(Request $request): View
+    public function facilitiesIndex(): View
     {
+        $facilities = Facility::query()
+            ->orderBy('id')
+            ->paginate(6)
+            ->withQueryString()
+            ->through(fn (Facility $item): array => $this->decorateFacility($item));
+
         return view('facilities.index', [
-            'facilities' => $this->paginate($request, $this->orderedFacilities(), 6),
+            'facilities' => $facilities,
         ]);
     }
 
@@ -246,211 +244,164 @@ class PublicController extends Controller
      */
     public function facilitiesShow(string $slug): View
     {
-        $facility = null;
-
-        foreach ($this->orderedFacilities() as $item) {
-            if ($item['slug'] === $slug) {
-                $facility = $item;
-                break;
-            }
-        }
-
-        abort_if($facility === null, 404);
+        $facility = Facility::query()
+            ->where('slug', $slug)
+            ->firstOrFail();
 
         return view('facilities.show', [
-            'facility' => $facility,
+            'facility' => $this->decorateFacility($facility),
         ]);
     }
 
     /**
-     * Urutkan agenda: terjadwal terdekat paling atas, lalu selesai & dibatalkan
-     * berdasarkan tanggal terbaru. Setiap item dilengkapi label tampilan.
-     *
-     * @param  array<int, array<string, mixed>>  $events
-     * @return array<int, array<string, mixed>>
-     */
-    private function orderedEvents(array $events): array
-    {
-        $rank = ['terjadwal' => 0, 'selesai' => 1, 'dibatalkan' => 2];
-
-        usort($events, function (array $a, array $b) use ($rank): int {
-            $rankA = $rank[$a['status']] ?? 3;
-            $rankB = $rank[$b['status']] ?? 3;
-
-            if ($rankA !== $rankB) {
-                return $rankA <=> $rankB;
-            }
-
-            $dateA = $a['event_date']->timestamp;
-            $dateB = $b['event_date']->timestamp;
-
-            return $a['status'] === 'terjadwal' ? $dateA <=> $dateB : $dateB <=> $dateA;
-        });
-
-        return array_map(fn (array $event) => $this->decorateEvent($event), $events);
-    }
-
-    /**
-     * Tambahkan label tanggal, waktu, excerpt, dan URL poster untuk tampilan.
-     *
-     * @param  array<string, mixed>  $event
      * @return array<string, mixed>
      */
-    private function decorateEvent(array $event): array
+    private function decorateEvent(ReligiousEvent $event): array
     {
-        $event['poster_url'] = $event['poster_path'] ? asset($event['poster_path']) : null;
-        $event['category_label'] = self::CATEGORIES[$event['category']] ?? ucfirst($event['category']);
-        $event['date_label'] = $this->formatTanggal($event['event_date']);
-        $event['date_day_label'] = $this->formatTanggal($event['event_date'], true);
-        $event['time_label'] = $this->labelWaktu($event['start_time'], $event['end_time']);
-        $event['excerpt'] = $this->excerptFrom($event['description'], 150);
-
-        return $event;
+        return [
+            'id' => $event->id,
+            'title' => $event->title,
+            'slug' => $event->slug,
+            'speaker' => $event->speaker,
+            'category' => $event->category,
+            'category_label' => $event->categoryLabel(),
+            'event_date' => $event->event_date,
+            'start_time' => $event->start_time,
+            'end_time' => $event->end_time,
+            'location' => $event->location,
+            'description' => $event->description,
+            'poster_path' => $event->poster_path,
+            'poster_url' => $event->posterUrl(),
+            'status' => $event->status,
+            'date_label' => $event->event_date ? $this->formatTanggal($event->event_date) : '-',
+            'date_day_label' => $event->event_date ? $this->formatTanggal($event->event_date, true) : '-',
+            'time_label' => $this->labelWaktu($event->start_time, $event->end_time),
+            'excerpt' => $this->excerptFrom($event->description, 150),
+        ];
     }
 
     /**
-     * Berita terbaru diurutkan berdasarkan tanggal terbit menurun.
-     *
-     * @return array<int, array<string, mixed>>
-     */
-    private function orderedNews(): array
-    {
-        $news = $this->content->news();
-
-        usort($news, fn (array $a, array $b) => $b['published_at']->timestamp <=> $a['published_at']->timestamp);
-
-        return array_map(fn (array $item) => $this->decorateNews($item), $news);
-    }
-
-    /**
-     * @param  array<string, mixed>  $item
      * @return array<string, mixed>
      */
-    private function decorateNews(array $item): array
+    private function decorateNews(News $item): array
     {
-        $item['thumbnail_url'] = $item['thumbnail_path'] ? asset($item['thumbnail_path']) : null;
-        $item['category_label'] = self::NEWS_CATEGORIES[$item['category']]
-            ?? Str::title(str_replace('-', ' ', $item['category']));
-        $item['date_label'] = $this->formatTanggal($item['published_at']);
-        $item['published_label'] = $this->formatTanggal($item['published_at'], true);
-        $item['excerpt'] = $item['excerpt'] ?: $this->excerptFrom($item['content'], 180);
+        $date = $item->published_at ?? $item->created_at;
 
-        return $item;
+        return [
+            'id' => $item->id,
+            'title' => $item->title,
+            'slug' => $item->slug,
+            'excerpt' => $item->excerpt !== '' ? $item->excerpt : $this->excerptFrom($item->content, 180),
+            'content' => $item->content,
+            'thumbnail_path' => $item->thumbnail_path,
+            'thumbnail_url' => $item->thumbnailUrl(),
+            'published_at' => $item->published_at,
+            'date_label' => $date ? $this->formatTanggal($date) : 'Baru saja',
+            'published_label' => $date ? $this->formatTanggal($date, true) : 'Baru saja',
+        ];
     }
 
     /**
-     * Pengumuman yang aktif dan berada dalam rentang tanggal tampil.
-     *
-     * @return array<int, array<string, mixed>>
-     */
-    private function activeAnnouncements(): array
-    {
-        $today = CarbonImmutable::today();
-
-        $items = array_values(array_filter(
-            $this->content->announcements(),
-            function (array $item) use ($today): bool {
-                $isActive = (bool) ($item['is_active'] ?? true);
-                $hasStarted = $item['start_date'] === null || $item['start_date']->lte($today);
-                $notEnded = $item['end_date'] === null || $item['end_date']->gte($today);
-
-                return $isActive && $hasStarted && $notEnded;
-            }
-        ));
-
-        usort($items, fn (array $a, array $b) => ($b['start_date']?->timestamp ?? 0) <=> ($a['start_date']?->timestamp ?? 0));
-
-        return array_map(fn (array $item) => $this->decorateAnnouncement($item), $items);
-    }
-
-    /**
-     * @param  array<string, mixed>  $item
      * @return array<string, mixed>
      */
-    private function decorateAnnouncement(array $item): array
+    private function decorateAnnouncement(Announcement $item): array
     {
-        $excerpt = $this->excerptFrom($item['content'], 170);
+        $excerpt = $this->excerptFrom($item->content, 170);
 
-        $item['excerpt'] = $excerpt;
-        $item['summary'] = $excerpt;
-        $item['start_date_label'] = $item['start_date']
-            ? $this->formatTanggal($item['start_date'], true)
-            : 'Segera diumumkan';
-        $item['end_date_label'] = $item['end_date']
-            ? $this->formatTanggal($item['end_date'], true)
-            : 'Tanpa batas waktu';
-        $item['valid_until_label'] = $item['end_date']
-            ? 'Berlaku s.d. '.$this->formatTanggal($item['end_date'])
-            : 'Tanpa batas waktu';
-
-        if ($item['start_date'] && $item['end_date']) {
-            $item['date_range_label'] = $this->formatTanggal($item['start_date']).' – '.$this->formatTanggal($item['end_date']);
-        } elseif ($item['end_date']) {
-            $item['date_range_label'] = 'Berlaku hingga '.$this->formatTanggal($item['end_date']);
-        } elseif ($item['start_date']) {
-            $item['date_range_label'] = 'Berlaku mulai '.$this->formatTanggal($item['start_date']);
+        if ($item->start_date && $item->end_date) {
+            $dateRange = $this->formatTanggal($item->start_date).' – '.$this->formatTanggal($item->end_date);
+        } elseif ($item->end_date) {
+            $dateRange = 'Berlaku hingga '.$this->formatTanggal($item->end_date);
+        } elseif ($item->start_date) {
+            $dateRange = 'Berlaku mulai '.$this->formatTanggal($item->start_date);
         } else {
-            $item['date_range_label'] = 'Tanpa batas waktu';
+            $dateRange = 'Tanpa batas waktu';
         }
 
-        return $item;
+        return [
+            'id' => $item->id,
+            'title' => $item->title,
+            'slug' => $item->slug,
+            'content' => $item->content,
+            'start_date' => $item->start_date,
+            'end_date' => $item->end_date,
+            'is_active' => $item->is_active,
+            'excerpt' => $excerpt,
+            'summary' => $excerpt,
+            'start_date_label' => $item->start_date
+                ? $this->formatTanggal($item->start_date, true)
+                : 'Segera diumumkan',
+            'end_date_label' => $item->end_date
+                ? $this->formatTanggal($item->end_date, true)
+                : 'Tanpa batas waktu',
+            'valid_until_label' => $item->end_date
+                ? 'Berlaku s.d. '.$this->formatTanggal($item->end_date)
+                : 'Tanpa batas waktu',
+            'date_range_label' => $dateRange,
+        ];
     }
 
     /**
-     * Program Studi beserta label tampilan.
-     *
-     * @return array<int, array<string, mixed>>
+     * @return array<string, mixed>
      */
-    private function orderedPrograms(): array
+    private function decorateProgram(StudyProgram $item): array
     {
-        return array_map(function (array $item): array {
-            $item['image_url'] = $item['image_path'] ? asset($item['image_path']) : null;
-            $item['excerpt'] = $this->excerptFrom($item['description'], 165);
+        $degreeDefaults = [
+            'D3' => ['title' => 'Ahli Madya (A.Md.)', 'duration' => '6 Semester (3 Tahun)'],
+            'D4' => ['title' => 'Sarjana Terapan (S.Tr.)', 'duration' => '8 Semester (4 Tahun)'],
+            'S1' => ['title' => 'Sarjana (S1)', 'duration' => '8 Semester (4 Tahun)'],
+            'S2' => ['title' => 'Magister (S2)', 'duration' => '4 Semester (2 Tahun)'],
+            'S3' => ['title' => 'Doktor (S3)', 'duration' => '6 Semester (3 Tahun)'],
+        ];
 
-            return $item;
-        }, $this->content->studyPrograms());
+        $meta = $degreeDefaults[$item->degree] ?? ['title' => $item->degree, 'duration' => null];
+        $lowerName = Str::lower($item->name.' '.$item->faculty);
+
+        $icon = match (true) {
+            Str::contains($lowerName, ['informatika', 'sistem informasi', 'komputer', 'teknologi']) => 'computer-desktop',
+            Str::contains($lowerName, ['ekonomi', 'perbankan', 'bisnis', 'syariah']) && ! Str::contains($lowerName, 'hukum') => 'building-library',
+            Str::contains($lowerName, ['hukum']) => 'shield-check',
+            Str::contains($lowerName, ['komunikasi', 'penyiaran', 'dakwah']) => 'megaphone',
+            Str::contains($lowerName, ['madrasah', 'guru', 'pgmi']) => 'book-open',
+            Str::contains($lowerName, ['manajemen']) => 'users',
+            default => 'academic-cap',
+        };
+
+        return [
+            'id' => $item->id,
+            'name' => $item->name,
+            'slug' => $item->slug,
+            'faculty' => $item->faculty,
+            'degree' => $item->degree,
+            'accreditation' => $item->accreditation,
+            'degree_title' => $meta['title'],
+            'duration' => $meta['duration'],
+            'description' => $item->description,
+            'image_path' => $item->image_path,
+            'image_url' => $item->imageUrl(),
+            'icon' => $icon,
+            'excerpt' => $this->excerptFrom($item->description, 165),
+            'prospects' => [],
+        ];
     }
 
     /**
-     * Fasilitas Kampus beserta label tampilan.
-     *
-     * @return array<int, array<string, mixed>>
+     * @return array<string, mixed>
      */
-    private function orderedFacilities(): array
+    private function decorateFacility(Facility $item): array
     {
-        return array_map(function (array $item): array {
-            $item['image_url'] = $item['image_path'] ? asset($item['image_path']) : null;
-            $item['excerpt'] = $this->excerptFrom($item['description'], 150);
-
-            return $item;
-        }, $this->content->facilities());
-    }
-
-    /**
-     * Buat paginasi sederhana dari array data (siap diganti ->paginate() saat memakai Eloquent).
-     *
-     * @param  array<int, array<string, mixed>>  $items
-     */
-    private function paginate(Request $request, array $items, int $perPage): LengthAwarePaginator
-    {
-        $total = count($items);
-        $lastPage = max(1, (int) ceil($total / $perPage));
-        $pageInput = $request->query('page');
-        $page = min(max(1, is_numeric($pageInput) ? (int) $pageInput : 1), $lastPage);
-
-        $paginator = new LengthAwarePaginator(
-            array_slice($items, ($page - 1) * $perPage, $perPage),
-            $total,
-            $perPage,
-            $page,
-            [
-                'path' => $request->url(),
-                'pageName' => 'page',
-            ]
-        );
-        $paginator->withQueryString();
-
-        return $paginator;
+        return [
+            'id' => $item->id,
+            'name' => $item->name,
+            'slug' => $item->slug,
+            'description' => $item->description,
+            'image_path' => $item->image_path,
+            'image_url' => $item->imageUrl(),
+            'excerpt' => $this->excerptFrom($item->description, 150),
+            'location' => null,
+            'hours' => null,
+            'features' => [],
+        ];
     }
 
     private function excerptFrom(string $text, int $limit): string

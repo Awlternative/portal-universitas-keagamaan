@@ -13,39 +13,17 @@
 
     @include('partials.module-tabs')
 
-    {{-- ================= FILTER & DAFTAR BERITA ================= --}}
+    {{-- ================= DAFTAR BERITA ================= --}}
     <section class="bg-surface py-8 md:py-10" aria-label="Daftar berita kampus">
         <div class="page-container">
-            <div class="flex flex-col gap-4 border-b border-outline-variant pb-5 md:flex-row md:items-end md:justify-between">
-                <nav aria-label="Filter kategori berita" class="min-w-0">
-                    <p class="mb-2 font-label text-label-md uppercase tracking-[0.08em] text-on-surface-variant">Kategori Berita</p>
-                    <ul class="flex flex-wrap gap-2">
-                        <li>
-                            <a
-                                href="{{ route('news.index') }}"
-                                @if ($category === '') aria-current="true" @endif
-                                class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-label-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary {{ $category === '' ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary hover:text-primary' }}"
-                            >
-                                Semua
-                            </a>
-                        </li>
-                        @foreach ($categories as $value => $label)
-                            <li>
-                                <a
-                                    href="{{ route('news.index', ['category' => $value]) }}"
-                                    @if ($category === $value) aria-current="true" @endif
-                                    class="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-label text-label-md transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary {{ $category === $value ? 'bg-primary text-on-primary' : 'border border-outline-variant bg-surface-container-lowest text-on-surface hover:border-primary hover:text-primary' }}"
-                                >
-                                    {{ $label }}
-                                </a>
-                            </li>
-                        @endforeach
-                    </ul>
-                </nav>
-
-                <p class="shrink-0 font-body text-body-md text-on-surface-variant" aria-live="polite">
+            <div class="flex flex-col gap-2 border-b border-outline-variant pb-5 sm:flex-row sm:items-center sm:justify-between">
+                <p class="font-body text-body-md text-on-surface-variant" aria-live="polite">
                     <span class="font-label text-label-lg text-on-surface">{{ $news->total() }} berita</span>
                     ditemukan
+                </p>
+                <p class="inline-flex items-center gap-1.5 font-body text-body-md text-on-surface-variant">
+                    <x-icon name="sparkles" class="h-4 w-4 text-secondary" />
+                    Diurutkan dari berita terbaru
                 </p>
             </div>
 
@@ -88,9 +66,15 @@
 
                             <div class="flex flex-1 flex-col gap-2 p-5 md:p-6">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <span class="inline-flex rounded-full bg-secondary-container px-2.5 py-1 font-label text-label-md text-on-secondary-container">
-                                        {{ $item['category_label'] }}
-                                    </span>
+                                    @if (! empty($item['category_label']))
+                                        <span class="inline-flex rounded-full bg-secondary-container px-2.5 py-1 font-label text-label-md text-on-secondary-container">
+                                            {{ $item['category_label'] }}
+                                        </span>
+                                    @else
+                                        <span class="inline-flex rounded-full bg-secondary-container px-2.5 py-1 font-label text-label-md text-on-secondary-container">
+                                            Berita Kampus
+                                        </span>
+                                    @endif
                                     <span class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-on-surface-variant">
                                         <x-icon name="calendar-days" class="h-3.5 w-3.5" />
                                         {{ $item['date_label'] }}

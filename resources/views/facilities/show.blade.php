@@ -82,7 +82,7 @@
             {{-- Deskripsi & Fasilitas Layanan --}}
             <div class="mt-10 border-t border-outline-variant pt-8 md:mt-12 md:pt-10">
                 <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-                    <div class="lg:col-span-7">
+                    <div class="{{ ! empty($facility['features']) ? 'lg:col-span-7' : 'lg:col-span-12' }}">
                         <h2 class="font-display text-headline-md font-semibold text-on-surface">Tentang Fasilitas</h2>
                         <span class="mt-2 block h-0.5 w-12 rounded-full bg-accent" aria-hidden="true"></span>
 
@@ -93,23 +93,25 @@
                         </div>
                     </div>
 
-                    <div class="lg:col-span-5">
-                        <div class="rounded-md border border-outline-variant bg-surface-container-low p-5 md:p-6">
-                            <h2 class="flex items-center gap-2 font-display text-headline-sm font-semibold text-on-surface">
-                                <x-icon name="sparkles" class="h-5 w-5 text-primary" />
-                                Fasilitas &amp; Layanan
-                            </h2>
+                    @if (! empty($facility['features']))
+                        <div class="lg:col-span-5">
+                            <div class="rounded-md border border-outline-variant bg-surface-container-low p-5 md:p-6">
+                                <h2 class="flex items-center gap-2 font-display text-headline-sm font-semibold text-on-surface">
+                                    <x-icon name="sparkles" class="h-5 w-5 text-primary" />
+                                    Fasilitas &amp; Layanan
+                                </h2>
 
-                            <ul class="mt-4 space-y-3">
-                                @foreach ($facility['features'] as $feature)
-                                    <li class="flex items-start gap-2.5">
-                                        <x-icon name="check-circle" class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                                        <span class="font-body text-body-md text-on-surface">{{ $feature }}</span>
-                                    </li>
-                                @endforeach
-                            </ul>
+                                <ul class="mt-4 space-y-3">
+                                    @foreach ($facility['features'] as $feature)
+                                        <li class="flex items-start gap-2.5">
+                                            <x-icon name="check-circle" class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                                            <span class="font-body text-body-md text-on-surface">{{ $feature }}</span>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
                         </div>
-                    </div>
+                    @endif
                 </div>
 
                 <div class="mt-8 flex flex-col gap-3 sm:flex-row">

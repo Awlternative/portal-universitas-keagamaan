@@ -371,9 +371,11 @@
                                 <span class="inline-flex rounded-full bg-primary-container px-2.5 py-1 font-label text-label-md text-on-primary-container">
                                     {{ $program['degree'] }}
                                 </span>
-                                <span class="inline-flex rounded-full bg-secondary-container px-2.5 py-1 font-label text-label-md text-on-secondary-container">
-                                    Akreditasi {{ $program['accreditation'] }}
-                                </span>
+                                @if (! empty($program['accreditation']))
+                                    <span class="inline-flex rounded-full bg-secondary-container px-2.5 py-1 font-label text-label-md text-on-secondary-container">
+                                        Akreditasi {{ $program['accreditation'] }}
+                                    </span>
+                                @endif
                             </div>
                         </div>
 
@@ -420,14 +422,20 @@
                 @foreach ($facilities as $facility)
                     <article class="group flex h-full flex-col overflow-hidden rounded-md border border-outline-variant bg-surface-container-lowest transition-colors hover:border-primary">
                         <div class="aspect-[16/10] overflow-hidden bg-surface-container-low">
-                            <img
-                                src="{{ $facility['image_url'] }}"
-                                alt="Fasilitas {{ $facility['name'] }} Universitas Muslim Nusantara"
-                                width="800"
-                                height="500"
-                                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                                loading="lazy"
-                            >
+                            @if ($facility['image_url'])
+                                <img
+                                    src="{{ $facility['image_url'] }}"
+                                    alt="Fasilitas {{ $facility['name'] }} Universitas Muslim Nusantara"
+                                    width="800"
+                                    height="500"
+                                    class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                                    loading="lazy"
+                                >
+                            @else
+                                <div class="flex h-full w-full items-center justify-center text-primary">
+                                    <x-icon name="building-library" class="h-10 w-10" />
+                                </div>
+                            @endif
                         </div>
                         <div class="flex flex-1 flex-col gap-2 p-5 md:p-6">
                             <h3 class="font-display text-headline-sm font-semibold text-on-surface">{{ $facility['name'] }}</h3>

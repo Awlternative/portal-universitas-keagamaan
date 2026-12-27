@@ -53,14 +53,14 @@
                 <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:items-end">
                     {{-- Pencarian --}}
                     <div class="sm:col-span-2 lg:col-span-4">
-                        <label for="search" class="mb-1.5 block font-label text-label-md text-on-surface">Cari Agenda</label>
+                        <label for="q" class="mb-1.5 block font-label text-label-md text-on-surface">Cari Agenda</label>
                         <div class="relative">
                             <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-outline">
                                 <x-icon name="magnifying-glass" class="h-4 w-4" />
                             </span>
                             <input
-                                id="search"
-                                name="search"
+                                id="q"
+                                name="q"
                                 type="search"
                                 value="{{ $search }}"
                                 placeholder="Cari judul kajian atau penceramah..."

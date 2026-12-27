@@ -16,7 +16,7 @@
             <div class="mx-auto max-w-3xl">
                 <div class="flex flex-wrap items-center gap-2.5">
                     <span class="inline-flex rounded-full bg-secondary-container px-2.5 py-1 font-label text-label-md text-on-secondary-container">
-                        {{ $article['category_label'] }}
+                        {{ $article['category_label'] ?? 'Berita Kampus' }}
                     </span>
                     <span class="inline-flex items-center gap-1.5 font-body text-body-md text-on-surface-variant">
                         <x-icon name="calendar-days" class="h-4 w-4" />
