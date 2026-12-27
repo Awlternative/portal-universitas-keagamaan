@@ -1,0 +1,161 @@
+{
+  "projectId": "10713864757958926627",
+  "totalScreens": 14,
+  "note": "HTML layar individual belum terunduh karena koneksi Stitch MCP terputus saat restart server sebelum download_file dipanggil.",
+  "screens": [
+    {
+      "id": "node_1129746028422076550",
+      "title": "Beranda (Desktop 1366px)",
+      "deviceType": "DESKTOP",
+      "width": 1366,
+      "height": 3642,
+      "route": "/",
+      "htmlFile": "projects/10713864757958926627/files/node_1129746028422076550",
+      "targetLocalFile": "design/screens/beranda-desktop.html",
+      "downloaded": false
+    },
+    {
+      "id": "node_10419546017498743865",
+      "title": "Beranda (Mobile)",
+      "deviceType": "MOBILE",
+      "width": 390,
+      "height": 2803,
+      "route": "/",
+      "htmlFile": "projects/10713864757958926627/files/node_10419546017498743865",
+      "targetLocalFile": "design/screens/beranda-mobile.html",
+      "downloaded": false
+    },
+    {
+      "id": "node_15806294069122143139",
+      "title": "Daftar Agenda Kajian (Desktop 1366px)",
+      "deviceType": "DESKTOP",
+      "width": 1366,
+      "height": 1884,
+      "route": "/kajian",
+      "htmlFile": "projects/10713864757958926627/files/node_15806294069122143139",
+      "targetLocalFile": "design/screens/daftar-agenda-kajian-desktop.html",
+      "downloaded": false
+    },
+    {
+      "id": "node_10164345331528370154",
+      "title": "Daftar Agenda Kajian (Mobile)",
+      "deviceType": "MOBILE",
+      "width": 390,
+      "height": 2105,
+      "route": "/kajian",
+      "htmlFile": "projects/10713864757958926627/files/node_10164345331528370154",
+      "targetLocalFile": "design/screens/daftar-agenda-kajian-mobile.html",
+      "downloaded": false
+    },
+    {
+      "id": "node_5728689680470324649",
+      "title": "Detail Agenda Kajian (Desktop 1366px)",
+      "deviceType": "DESKTOP",
+      "width": 1366,
+      "height": 1513,
+      "route": "/kajian/{slug}",
+      "htmlFile": "projects/10713864757958926627/files/node_5728689680470324649",
+      "targetLocalFile": "design/screens/detail-agenda-kajian-desktop.html",
+      "downloaded": false
+    },
+    {
+      "id": "node_14351857575711588992",
+      "title": "Detail Agenda Kajian (Mobile)",
+      "deviceType": "MOBILE",
+      "width": 390,
+      "height": 1415,
+      "route": "/kajian/{slug}",
+      "htmlFile": "projects/10713864757958926627/files/node_14351857575711588992",
+      "targetLocalFile": "design/screens/detail-agenda-kajian-mobile.html",
+      "downloaded": false
+    },
+    {
+      "id": "node_1704743969953277555",
+      "title": "Berita, Pengumuman, Prodi & Fasilitas (Desktop 1366px)",
+      "deviceType": "DESKTOP",
+      "width": 1366,
+      "height": 1300,
+      "route": "/berita, /pengumuman, /program-studi, /fasilitas",
+      "htmlFile": "projects/10713864757958926627/files/node_1704743969953277555",
+      "targetLocalFile": "design/screens/berita-pengumuman-prodi-fasilitas-desktop.html",
+      "downloaded": false
+    },
+    {
+      "id": "node_4312744386574208351",
+      "title": "Berita, Pengumuman, Prodi & Fasilitas (Mobile)",
+      "deviceType": "MOBILE",
+      "width": 390,
+      "height": 1273,
+      "route": "/berita, /pengumuman, /program-studi, /fasilitas",
+      "htmlFile": "projects/10713864757958926627/files/node_4312744386574208351",
+      "targetLocalFile": "design/screens/berita-pengumuman-prodi-fasilitas-mobile.html",
+      "downloaded": false
+    },
+    {
+      "id": "node_15670729628679734238",
+      "title": "Login Admin (Desktop 1366px)",
+      "deviceType": "DESKTOP",
+      "width": 1366,
+      "height": 1024,
+      "route": "/login",
+      "htmlFile": "projects/10713864757958926627/files/node_15670729628679734238",
+      "targetLocalFile": "design/screens/login-admin-desktop.html",
+      "downloaded": false
+    },
+    {
+      "id": "node_7076383624501851024",
+      "title": "Login Admin (Mobile)",
+      "deviceType": "MOBILE",
+      "width": 390,
+      "height": 884,
+      "route": "/login",
+      "htmlFile": "projects/10713864757958926627/files/node_7076383624501851024",
+      "targetLocalFile": "design/screens/login-admin-mobile.html",
+      "downloaded": false
+    },
+    {
+      "id": "node_7261723307300217690",
+      "title": "Dashboard Admin (Desktop 1366px)",
+      "deviceType": "DESKTOP",
+      "width": 1366,
+      "height": 1024,
+      "route": "/admin",
+      "htmlFile": "projects/10713864757958926627/files/node_7261723307300217690",
+      "targetLocalFile": "design/screens/dashboard-admin-desktop.html",
+      "downloaded": false
+    },
+    {
+      "id": "node_12495772672564627746",
+      "title": "Dashboard Admin (Mobile)",
+      "deviceType": "MOBILE",
+      "width": 390,
+      "height": 891,
+      "route": "/admin",
+      "htmlFile": "projects/10713864757958926627/files/node_12495772672564627746",
+      "targetLocalFile": "design/screens/dashboard-admin-mobile.html",
+      "downloaded": false
+    },
+    {
+      "id": "node_6396893629273295163",
+      "title": "Kelola & Form Agenda Kajian Admin (Desktop 1366px)",
+      "deviceType": "DESKTOP",
+      "width": 1366,
+      "height": 1220,
+      "route": "/admin/kajian",
+      "htmlFile": "projects/10713864757958926627/files/node_6396893629273295163",
+      "targetLocalFile": "design/screens/kelola-agenda-kajian-desktop.html",
+      "downloaded": false
+    },
+    {
+      "id": "node_14618843992080306013",
+      "title": "Kelola & Form Agenda Kajian Admin (Mobile)",
+      "deviceType": "MOBILE",
+      "width": 390,
+      "height": 1862,
+      "route": "/admin/kajian",
+      "htmlFile": "projects/10713864757958926627/files/node_14618843992080306013",
+      "targetLocalFile": "design/screens/kelola-agenda-kajian-mobile.html",
+      "downloaded": false
+    }
+  ]
+}

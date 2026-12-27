@@ -1,0 +1,156 @@
+{
+  "name": "projects/10713864757958926627",
+  "title": "Portal Universitas Muslim Nusantara (UMN)",
+  "visibility": "PRIVATE",
+  "createTime": "2026-12-27T15:27:24.886105Z",
+  "updateTime": "2026-12-27T16:22:22.125943Z",
+  "projectType": "DESIGN_V2",
+  "origin": "WEB",
+  "designSystemAsset": "assets/canvas_node_node_9931087695510071153",
+  "screenInstances": [
+    {
+      "id": "node_9931087695510071153",
+      "width": 960,
+      "height": 1440,
+      "label": "Universitas Muslim Nusantara - Design System",
+      "sourceAsset": "assets/canvas_node_node_9931087695510071153",
+      "type": "DESIGN_SYSTEM_INSTANCE"
+    },
+    {
+      "id": "node_1129746028422076550",
+      "sourceScreen": "projects/10713864757958926627/screens/node_1129746028422076550",
+      "x": 1060,
+      "width": 1366,
+      "height": 3642,
+      "label": "Beranda (Desktop 1366px)",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_10419546017498743865",
+      "sourceScreen": "projects/10713864757958926627/screens/node_10419546017498743865",
+      "x": 2526,
+      "width": 390,
+      "height": 2803,
+      "label": "Beranda (Mobile)",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_15806294069122143139",
+      "sourceScreen": "projects/10713864757958926627/screens/node_15806294069122143139",
+      "x": 3016,
+      "width": 1366,
+      "height": 1884,
+      "label": "Daftar Agenda Kajian (Desktop 1366px)",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_10164345331528370154",
+      "sourceScreen": "projects/10713864757958926627/screens/node_10164345331528370154",
+      "x": 4482,
+      "width": 390,
+      "height": 2105,
+      "label": "Daftar Agenda Kajian (Mobile)",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_5728689680470324649",
+      "sourceScreen": "projects/10713864757958926627/screens/node_5728689680470324649",
+      "x": 1060,
+      "y": 3842,
+      "width": 1366,
+      "height": 1513,
+      "label": "Detail Agenda Kajian (Desktop 1366px)",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_1704743969953277555",
+      "sourceScreen": "projects/10713864757958926627/screens/node_1704743969953277555",
+      "x": 2526,
+      "y": 3842,
+      "width": 1366,
+      "height": 1300,
+      "label": "Berita, Pengumuman, Prodi & Fasilitas (Desktop 1366px)",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_15670729628679734238",
+      "sourceScreen": "projects/10713864757958926627/screens/node_15670729628679734238",
+      "x": 1060,
+      "y": 5555,
+      "width": 1366,
+      "height": 1024,
+      "label": "Login Admin (Desktop 1366px)",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_7261723307300217690",
+      "sourceScreen": "projects/10713864757958926627/screens/node_7261723307300217690",
+      "x": 2526,
+      "y": 5555,
+      "width": 1366,
+      "height": 1024,
+      "label": "Dashboard Admin (Desktop 1366px)",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_6396893629273295163",
+      "sourceScreen": "projects/10713864757958926627/screens/node_6396893629273295163",
+      "x": 1060,
+      "y": 6779,
+      "width": 1366,
+      "height": 1220,
+      "label": "Kelola & Form Agenda Kajian Admin (Desktop 1366px)",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_14351857575711588992",
+      "sourceScreen": "projects/10713864757958926627/screens/node_14351857575711588992",
+      "x": 2526,
+      "y": 6779,
+      "width": 390,
+      "height": 1415,
+      "label": "Detail Agenda Kajian (Mobile)",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_4312744386574208351",
+      "sourceScreen": "projects/10713864757958926627/screens/node_4312744386574208351",
+      "x": 3016,
+      "y": 6779,
+      "width": 390,
+      "height": 1273,
+      "label": "Berita, Pengumuman, Prodi & Fasilitas (Mobile)",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_7076383624501851024",
+      "sourceScreen": "projects/10713864757958926627/screens/node_7076383624501851024",
+      "x": 3506,
+      "y": 6779,
+      "width": 390,
+      "height": 884,
+      "label": "Login Admin (Mobile)",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_12495772672564627746",
+      "sourceScreen": "projects/10713864757958926627/screens/node_12495772672564627746",
+      "x": 3996,
+      "y": 6779,
+      "width": 390,
+      "height": 891,
+      "label": "Dashboard Admin (Mobile)",
+      "type": "SCREEN_INSTANCE"
+    },
+    {
+      "id": "node_14618843992080306013",
+      "sourceScreen": "projects/10713864757958926627/screens/node_14618843992080306013",
+      "x": 4486,
+      "y": 6779,
+      "width": 390,
+      "height": 1862,
+      "label": "Kelola & Form Agenda Kajian Admin (Mobile)",
+      "type": "SCREEN_INSTANCE"
+    }
+  ]
+}

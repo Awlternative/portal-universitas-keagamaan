@@ -1,0 +1,23 @@
+<!-- Component Group: Input Field (id: input-field, category: Forms) -->
+
+<!-- VARIANT: Text -->
+<div class="max-w-md">
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Nama Lengkap</span>
+        <input type="text" placeholder="Masukkan nama lengkap" aria-describedby="input-field-text-1-hint" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+        <span id="input-field-text-1-hint" class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Gunakan nama resmi sesuai identitas akademik.</span>
+      </label>
+    </div>
+
+<!-- VARIANT: With Icon & Search -->
+<div class="max-w-md">
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Cari Agenda Kajian</span>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined absolute left-3 text-outline pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Cari judul kajian atau penceramah..." class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary">
+        </div>
+      </label>
+    </div>
